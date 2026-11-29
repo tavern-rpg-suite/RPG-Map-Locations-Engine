@@ -1780,3 +1780,95 @@ button.rpg-tod-chip:focus-visible { outline: 2px solid rgba(139,92,246,.5); outl
     .rpg-map-info-panel { animation: none; }
     .rpg-map-pane-sw button { transition: none; }
 }
+/* (1.10.16) line icons instead of colour emoji on the paper card */
+.rpg-tod-file { color: #7a5c30; filter: none; }
+.rpg-tod-pinico { font-size: .72em; color: #8a2c23; }
+.rpg-tod-base-redo { color: #6a5330; }
+.rpg-where-pin { background: none; border: 0; cursor: pointer; color: #8a2c23; opacity: .45; padding: 2px 4px; font-size: .8rem; }
+.rpg-where-pin.on, .rpg-where-pin:hover, .rpg-where-pin:focus-visible { opacity: 1; }
+
+/* ============================================================
+   (1.10.18) THE ROOM CARD — one loud thing (going there), quiet rows for the rest,
+   and the times of day / seasons as strips of small pictures with a «⋯» menu each
+   ============================================================ */
+#rpg-map-modal .rpg-quiet-row { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin: 6px 0 2px; }
+#rpg-map-modal .rpg-quiet-btn {
+    font: 600 .76rem/1.25 "Segoe UI", system-ui, sans-serif; color: #5a4630; cursor: pointer;
+    padding: 5px 10px; border-radius: 8px; background: rgba(255, 250, 238, .55);
+    border: 1px solid rgba(110, 85, 50, .32); display: inline-flex; align-items: center; gap: 6px;
+    transition: background-color .08s ease-out, border-color .08s ease-out, transform .06s ease-out;
+}
+#rpg-map-modal .rpg-quiet-btn i { font-size: .85em; opacity: .85; }
+#rpg-map-modal .rpg-quiet-btn:hover { background: rgba(110, 85, 50, .09); border-color: rgba(110, 85, 50, .55); }
+#rpg-map-modal .rpg-quiet-btn:active { transform: translateY(1px); }
+#rpg-map-modal .rpg-quiet-btn:focus-visible, #rpg-map-modal .rpg-strip-act:focus-visible, #rpg-map-modal .rpg-tile-more:focus-visible, #rpg-map-modal .rpg-tile-mi:focus-visible { outline: 2px solid rgba(139, 92, 246, .6); outline-offset: 1px; }
+#rpg-map-modal .rpg-quiet-btn.danger { color: #8a2c23; border-color: rgba(138, 44, 35, .32); }
+#rpg-map-modal .rpg-quiet-btn.danger:hover { background: rgba(138, 44, 35, .07); }
+#rpg-map-modal .rpg-quiet-btn[disabled] { opacity: .55; cursor: default; }
+#rpg-map-modal .rpg-desc-tools { margin: 4px 0 6px; }
+#rpg-map-modal .rpg-go { margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(110, 85, 50, .3); }
+#rpg-map-modal .rpg-go-main { font-size: .9rem; padding: 10px 13px; }
+
+#rpg-map-modal .rpg-strip { margin: 8px 0 2px; }
+#rpg-map-modal .rpg-strip-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+#rpg-map-modal .rpg-strip-name { font: 700 .68rem/1 "PT Mono", ui-monospace, monospace; letter-spacing: 1.5px; text-transform: uppercase; color: #6a5330; }
+#rpg-map-modal .rpg-strip-acts { display: inline-flex; gap: 8px; flex-wrap: wrap; }
+#rpg-map-modal .rpg-strip-act { background: none; border: 0; padding: 1px 2px; cursor: pointer; font: 600 .7rem/1.3 "Segoe UI", system-ui, sans-serif; color: #5a4630; text-decoration: underline dotted rgba(90, 70, 48, .5); text-underline-offset: 2px; }
+#rpg-map-modal .rpg-strip-act:hover { color: #3a2c18; }
+#rpg-map-modal .rpg-strip-act.danger { color: #8a2c23; }
+#rpg-map-modal .rpg-strip-act[disabled], #rpg-map-modal .rpg-strip-act.rpg-img-busy { opacity: .6; cursor: default; }
+#rpg-map-modal .rpg-strip-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+#rpg-map-modal .rpg-tile { position: relative; display: block; min-width: 0; }
+#rpg-map-modal button.rpg-tile-btn { display: flex; flex-direction: column; align-items: stretch; gap: 3px; width: 100%; padding: 3px; border-radius: 8px; border: 1px dashed rgba(110, 85, 50, .38); background: rgba(255, 255, 255, .3); color: #6a5a44; font: inherit; cursor: pointer; line-height: 1.2; white-space: normal; transition: border-color .08s ease-out, transform .08s ease-out; }
+#rpg-map-modal button.rpg-tile-btn.has { border-style: solid; background: rgba(255, 250, 235, .75); color: #3a2c18; }
+#rpg-map-modal button.rpg-tile-btn:hover { border-color: rgba(139, 92, 246, .6); transform: translateY(-1px); }
+#rpg-map-modal button.rpg-tile-btn.now { box-shadow: 0 0 0 2px rgba(139, 92, 246, .45); }
+#rpg-map-modal button.rpg-tile-btn.pinned { background: rgba(139, 92, 246, .12); border-color: rgba(139, 92, 246, .6); }
+#rpg-map-modal .rpg-tile-pic { display: grid; place-items: center; aspect-ratio: 16 / 10; width: 100%; border-radius: 5px; background: rgba(110, 85, 50, .08) center / cover no-repeat; color: #8a7350; font-size: .8rem; }
+#rpg-map-modal .rpg-tile-pic.on { background-color: transparent; }
+#rpg-map-modal .rpg-tile-lab { font-size: .68rem; font-weight: 600; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#rpg-map-modal .rpg-tile-more { position: absolute; top: 5px; right: 5px; width: 20px; height: 20px; border-radius: 50%; border: 1px solid rgba(110, 85, 50, .35); background: rgba(255, 252, 244, .92); color: #3a2c18; font-size: .62rem; display: grid; place-items: center; cursor: pointer; padding: 0; opacity: .85; transition: opacity .08s ease-out, transform .08s ease-out; }
+#rpg-map-modal .rpg-tile-more:hover { opacity: 1; transform: scale(1.08); }
+#rpg-map-modal .rpg-tile.busy .rpg-tile-pic { animation: rpg-tile-wait 1.1s ease-in-out infinite; }
+#rpg-map-modal .rpg-tile.busy .rpg-tile-more { display: none; }
+@keyframes rpg-tile-wait { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+#rpg-map-modal .rpg-tile-menu { position: absolute; z-index: 30; top: calc(100% + 4px); left: 0; min-width: 190px; padding: 4px; border-radius: 8px; background: #fbf6e8; border: 1px solid #d3c298; box-shadow: 0 8px 22px rgba(0, 0, 0, .22); animation: rpg-tile-menu-in .15s cubic-bezier(.2, .8, .3, 1); }
+#rpg-map-modal .rpg-tile-menu.to-left { left: auto; right: 0; }
+#rpg-map-modal .rpg-tile-mi { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; background: none; border: 0; border-radius: 6px; padding: 6px 8px; font: 500 .78rem/1.3 "Segoe UI", system-ui, sans-serif; color: #3a2c18; cursor: pointer; }
+#rpg-map-modal .rpg-tile-mi i { width: 14px; text-align: center; color: #6a5330; }
+#rpg-map-modal .rpg-tile-mi:hover, #rpg-map-modal .rpg-tile-mi:focus-visible { background: rgba(110, 85, 50, .1); }
+#rpg-map-modal .rpg-tile-mi.danger, #rpg-map-modal .rpg-tile-mi.danger i { color: #8a2c23; }
+@keyframes rpg-tile-menu-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (max-width: 460px) {
+    #rpg-map-modal .rpg-strip-row { gap: 4px; }
+    #rpg-map-modal .rpg-tile-lab { font-size: .64rem; }
+    #rpg-map-modal .rpg-tile-menu { min-width: 170px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #rpg-map-modal .rpg-tile.busy .rpg-tile-pic, #rpg-map-modal .rpg-tile-menu { animation: none; }
+    #rpg-map-modal button.rpg-tile-btn, #rpg-map-modal .rpg-tile-more, #rpg-map-modal .rpg-quiet-btn { transition: none; }
+}
+
+/* (1.10.20) bonds between them, and a guest at the door */
+#rpg-where-view .rpg-bonds { margin-top: 4px; }
+#rpg-where-view .rpg-bond-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; padding: 5px 6px; border-bottom: 1px dashed rgba(110, 85, 50, .25); }
+#rpg-where-view .rpg-bond-pair { font-weight: 700; font-size: .8rem; color: #3a2c18; }
+#rpg-where-view .rpg-bond-state { font-size: .8rem; color: #3a2c18; flex: 1 1 140px; min-width: 0; }
+#rpg-where-view .rpg-bond-age { font-size: .7rem; color: #6a5330; }
+#rpg-where-view .rpg-bond-row.cool .rpg-bond-state, #rpg-where-view .rpg-bond-row.cool .rpg-bond-pair { opacity: .7; }
+#rpg-where-view .rpg-bond-acts { display: inline-flex; gap: 2px; margin-left: auto; }
+#rpg-where-view .rpg-bond-acts button, #rpg-where-view .rpg-bond-go { background: none; border: 1px solid transparent; border-radius: 6px; padding: 2px 6px; color: #6a5330; cursor: pointer; font-size: .75rem; }
+#rpg-where-view .rpg-bond-acts button:hover, #rpg-where-view .rpg-bond-go:hover { border-color: rgba(110, 85, 50, .4); color: #3a2c18; }
+#rpg-where-view .rpg-bond-acts .rpg-bond-del { color: #8a2c23; }
+#rpg-where-view .rpg-bond-input { flex: 1 1 140px; min-width: 0; margin: 0; font-size: .8rem; }
+#rpg-where-view .rpg-bond-none { font-size: .78rem; color: #6a5330; padding: 4px 6px; font-style: italic; }
+#rpg-where-view .rpg-bond-add { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 6px; }
+#rpg-where-view .rpg-bond-add select { flex: 1 1 100px; min-width: 0; width: auto; margin: 0; }
+#rpg-where-view .rpg-bond-add .rpg-bond-new { flex: 1 1 100%; min-width: 0; margin: 0; }
+#rpg-where-view .rpg-bond-acts button:focus-visible, #rpg-where-view .rpg-bond-go:focus-visible { outline: 2px solid rgba(139, 92, 246, .6); outline-offset: 1px; }
+#rpg-notes #rpg-visit { transform: rotate(.5deg); }
+#rpg-visit .rpg-visit-why { font-size: .8rem; color: #3a2c18; margin: 2px 0 8px; font-style: italic; }
+#rpg-visit .rpg-visit-acts { display: flex; gap: 6px; flex-wrap: wrap; }
+#rpg-visit .rpg-visit-btn { font: 600 .78rem/1.2 "Segoe UI", system-ui, sans-serif; padding: 5px 12px; border-radius: 8px; cursor: pointer; border: 1px solid rgba(110, 85, 50, .4); background: rgba(255, 250, 238, .7); color: #3a2c18; }
+#rpg-visit .rpg-visit-btn.main { background: #3a566f; border-color: #3a566f; color: #fdf6ea; }
+#rpg-visit .rpg-visit-btn:focus-visible { outline: 2px solid rgba(139, 92, 246, .6); outline-offset: 1px; }

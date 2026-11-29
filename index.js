@@ -24,7 +24,7 @@ const I18N = {
         err_no_key: "No API key. Fill in the key in this extension's settings (or install a suite extension it can borrow one from).",
         err_no_model: "No model selected. Enter a model name in this extension's settings.",
         err_no_chat: "Open a chat first — the map is built from the story.",
-        err_network: "The request never reached the provider: CORS, a blocked region (try a VPN), an ad blocker, or an http:// address on an https:// page. NVIDIA NIM cannot be called from a browser at all.",
+        err_network: "The request did not reach the model. Check the address and your network (VPN, ad blocker, http on an https page). NVIDIA NIM does not work from a browser.",
         err_auth: "The provider rejected the key (401/403). Check the key and that it has credit.",
         err_rate: "Rate limited (429). Wait a moment and try again.",
         err_404: "Endpoint not found (404). Check the API URL — it usually ends in /v1.",
@@ -305,10 +305,11 @@ const I18N = {
         img_frame_worn: "Worn anime photo",
         img_template: "Prompt template · {ROOM} {STYLE} {TIME} {WEATHER} {SIZE}",
         tod_btn: "Make morning, evening and night",
+        strip_tod: "Times of day", strip_sea: "Seasons", strip_make_missing: "Make the missing", strip_remove_all: "Remove all", tile_more: "More: {name}", m_show: "Show this one", m_follow: "Follow the Scene Card again", m_make: "Make it (AI)", m_redo: "Make it again (AI)", m_file: "Your own picture from a file", m_room_file: "The room's picture from a file", m_del: "Delete only this one", m_deleted: "Deleted: {name}",
         tod_remove: "Remove the times of day",
         tod_morning: "Morning", tod_day: "Day", tod_evening: "Evening", tod_night: "Night", tod_main: "the picture itself",
         tod_making: "Making: {part}…", tod_done: "The times of day are ready — the background follows the Scene Card's clock.",
-        tod_fail: "Could not make “{part}”: {err}", tod_nosrc: "This picture cannot be sent for editing (it lives on another site). Pick it or generate it again.",
+        tod_fail: "Could not make “{part}”: {err}", tod_nosrc: "This picture cannot be sent for editing (it lives on another site). Pick it or generate it again.", tod_gone: "This room's picture link no longer opens — the service keeps its pictures only for a while. Draw the room's picture again: new pictures are now kept here, and the times of day will work.",
         tod_prompt: "Times of day: the edit prompt · {TIME}", tod_reset: "Default",
         sea_mode: "Seasons", sea_off: "Off", sea_season: "Seasons only (morning, evening and night shared)", sea_full: "The full cycle (every season its own morning, evening and night)",
         sea_south: "Southern hemisphere (December is summer)",
@@ -316,7 +317,7 @@ const I18N = {
         sea_spring: "Spring", sea_summer: "Summer", sea_autumn: "Autumn", sea_winter: "Winter",
         sea_btn: "Make spring, summer, autumn and winter", sea_all_for: "All seasons for “{part}”", sea_remove: "Remove the seasons",
         sea_done: "The seasons are ready — the background follows the Scene Card's date.",
-        tod_pin: "Click: show this time of day (again: follow the Scene Card)", tod_pinned: "Shown by hand — click again to follow the Scene Card", tod_make_one: "Click: make this time of day", tod_redo: "Make this time of day again",
+        tod_pin: "Click: show this time of day (again: follow the Scene Card)", tod_pinned: "Shown by hand — click again to follow the Scene Card", tod_make_one: "Click: make this time of day", tod_redo: "Make this time of day again", tod_base_redo: "Draw «{part}» again from «{from}» (the other times stay)",
         tod_own: "Your own picture for it, from a file", tod_own_one: "Click: choose your own picture for it",
         oh_h: "👂 Who is where · overhearing",
         oh_model: "Model for who-is-where and overhearing",
@@ -364,7 +365,7 @@ const I18N = {
         voices_from: "Voices from «{room}»",
         oh_after: "What I overhear or read changes \"Who is where\"",
         oh_chron: "Off-screen chronicle when the part of the day changes",
-        oh_digest: "Morning summary of the night",
+        oh_digest: "Morning summary of the night", oh_bonds: "Bonds between them: the chronicle remembers quarrels and making up", oh_visits: "Guests: now and then someone comes to you (at most once a story day)", oh_todiary: "Write the chronicle into the Diary's events", visit_title: "A knock at the door — {name}", visit_in: "Let them in", visit_later: "Not now", visit_turned: "{name} came by, but {user} was busy.", bonds_title: "Bonds between them", bonds_none: "No bonds yet — the chronicle writes them, or add one.", bond_add: "Add a bond", bond_state_ph: "How they stand (a few words)", bond_today: "today", bond_days: "{n} d ago", bond_cool: "cooled — no longer told to the model", bond_edit: "Edit", bond_del: "Delete",
         digest_title: "While you were away",
         oh_faces: "Portraits on the map",
         oh_injwhere: "\"Who is where\" summary in the main prompt",
@@ -432,7 +433,7 @@ const I18N = {
         set_save_bg: "Also save generated images to backgrounds folder (experimental)",
         btn_pick_image: "Pick image from file",
         toast_bg_uploaded: "Image saved to the backgrounds folder.",
-        toast_bg_upload_fail: "Couldn't save to backgrounds folder (experimental).",
+        toast_bg_upload_fail: "Couldn't save to backgrounds folder (experimental).", toast_bg_link: "Not saved to the backgrounds folder: the image service sent only a link this page may not download. The picture is shown from that link for now — such links expire.",
         btn_gen_image: "Generate image (AI)",
         btn_regen_image: "Regenerate image (AI)",
         btn_remove_image: "Remove image",
@@ -452,7 +453,7 @@ const I18N = {
         err_no_key: "Не задан ключ API. Впиши ключ в настройках расширения (или поставь расширение комплекта, у которого он возьмётся).",
         err_no_model: "Не выбрана модель. Впиши название модели в настройках расширения.",
         err_no_chat: "Сначала открой чат — карта строится по истории.",
-        err_network: "Запрос не дошёл до провайдера: CORS, блокировка региона (попробуй VPN), блокировщик рекламы или адрес http:// на странице https://. К NVIDIA NIM из браузера обратиться нельзя в принципе.",
+        err_network: "Запрос не дошёл до модели. Проверь адрес и сеть (VPN, блокировщик рекламы, http на странице https). NVIDIA NIM из браузера не работает.",
         err_auth: "Провайдер отклонил ключ (401/403). Проверь ключ и баланс.",
         err_rate: "Слишком много запросов (429). Подожди немного.",
         err_404: "Адрес не найден (404). Проверь URL API — обычно он заканчивается на /v1.",
@@ -720,10 +721,11 @@ const I18N = {
         img_frame_worn: "Потёртое аниме-фото",
         img_template: "Шаблон промпта · {ROOM} {STYLE} {TIME} {WEATHER} {SIZE}",
         tod_btn: "Сделать утро, вечер и ночь",
+        strip_tod: "Время суток", strip_sea: "Сезоны", strip_make_missing: "Сделать недостающие", strip_remove_all: "Убрать все", tile_more: "Ещё: {name}", m_show: "Показать это", m_follow: "Снова по Scene Card", m_make: "Сделать (ИИ)", m_redo: "Сделать заново (ИИ)", m_file: "Своя картинка из файла", m_room_file: "Картинка комнаты из файла", m_del: "Удалить только это", m_deleted: "Удалено: {name}",
         tod_remove: "Убрать время суток",
         tod_morning: "Утро", tod_day: "День", tod_evening: "Вечер", tod_night: "Ночь", tod_main: "сама картинка",
         tod_making: "Делаю: {part}…", tod_done: "Время суток готово — фон следует за часами Scene Card.",
-        tod_fail: "Не получилось сделать «{part}»: {err}", tod_nosrc: "Эту картинку нельзя отправить на правку (она лежит на другом сайте). Выбери или сгенерируй её заново.",
+        tod_fail: "Не получилось сделать «{part}»: {err}", tod_nosrc: "Эту картинку нельзя отправить на правку (она лежит на другом сайте). Выбери или сгенерируй её заново.", tod_gone: "Ссылка на картинку этой комнаты больше не открывается — сервис хранит картинки недолго. Нарисуй картинку комнаты заново: теперь новые картинки сохраняются здесь, и время суток заработает.",
         tod_prompt: "Время суток: промпт правки · {TIME}", tod_reset: "По умолчанию",
         sea_mode: "Времена года", sea_off: "Выключены", sea_season: "Только сезоны (утро, вечер и ночь общие)", sea_full: "Полный цикл (у каждого сезона свои утро, вечер и ночь)",
         sea_south: "Южное полушарие (декабрь — лето)",
@@ -731,7 +733,7 @@ const I18N = {
         sea_spring: "Весна", sea_summer: "Лето", sea_autumn: "Осень", sea_winter: "Зима",
         sea_btn: "Сделать весну, лето, осень и зиму", sea_all_for: "Все сезоны для «{part}»", sea_remove: "Убрать времена года",
         sea_done: "Времена года готовы — фон следует за датой Scene Card.",
-        tod_pin: "Клик: показать это время суток (ещё раз — по Scene Card)", tod_pinned: "Выбрано вручную — клик ещё раз, и снова по Scene Card", tod_make_one: "Клик: сделать это время суток", tod_redo: "Сделать это время суток заново",
+        tod_pin: "Клик: показать это время суток (ещё раз — по Scene Card)", tod_pinned: "Выбрано вручную — клик ещё раз, и снова по Scene Card", tod_make_one: "Клик: сделать это время суток", tod_redo: "Сделать это время суток заново", tod_base_redo: "Перерисовать «{part}» по картинке «{from}» (остальное время суток остаётся)",
         tod_own: "Своя картинка из файла", tod_own_one: "Клик: выбрать свою картинку",
         oh_h: "👂 Кто где · подслушивание",
         oh_model: "Модель для «Кто где» и подслушивания",
@@ -779,7 +781,7 @@ const I18N = {
         voices_from: "Из «{room}» доносятся голоса",
         oh_after: "Подслушанное и письма меняют «Кто где»",
         oh_chron: "Закадровая хроника при смене времени суток",
-        oh_digest: "Утренняя сводка за ночь",
+        oh_digest: "Утренняя сводка за ночь", oh_bonds: "Связи между ними: хроника помнит ссоры и примирения", oh_visits: "Гости: иногда кто-то приходит к тебе (не чаще раза в игровой день)", oh_todiary: "Записывать хронику в события Дневника", visit_title: "Стук в дверь — {name}", visit_in: "Впустить", visit_later: "Не сейчас", visit_turned: "{name} заходил(а), но {user} был(а) занят(а).", bonds_title: "Связи между ними", bonds_none: "Связей пока нет — их пишет хроника, или добавь сама.", bond_add: "Добавить связь", bond_state_ph: "Как они сейчас (пара слов)", bond_today: "сегодня", bond_days: "{n} дн. назад", bond_cool: "остыла — модели больше не говорится", bond_edit: "Править", bond_del: "Удалить",
         digest_title: "Пока тебя не было",
         oh_faces: "Портреты на карте",
         oh_injwhere: "Сводка «Кто где» в основной промпт",
@@ -847,7 +849,7 @@ const I18N = {
         set_save_bg: "Также сохранять генерации в папку фонов (эксперим.)",
         btn_pick_image: "Выбрать картинку из файла",
         toast_bg_uploaded: "Изображение сохранено в папку фонов.",
-        toast_bg_upload_fail: "Не удалось сохранить в папку фонов (эксперим.).",
+        toast_bg_upload_fail: "Не удалось сохранить в папку фонов (эксперим.).", toast_bg_link: "В папку фонов не сохранено: сервис картинок прислал только ссылку, которую страница не может скачать. Пока картинка показывается по ссылке — такие ссылки со временем пропадают.",
         btn_gen_image: "Сгенерировать изображение (ИИ)",
         btn_regen_image: "Перегенерировать изображение (ИИ)",
         btn_remove_image: "Удалить изображение",
@@ -921,7 +923,7 @@ const defaultSettings = {
     scene: { style: 'fade', title: false, life: true },
     // (1.12.0) trials in rooms: on/off, picking rooms when a map is made, where the line sits, how often a step is checked
     trials: { enabled: true, onCreate: false, scanCard: true, scanLore: true, maxPick: 2, depth: 1, checkEvery: 1, longAfter: 8, steps: 4, bosses: 4, autoCombat: true, model: '', buildPrompt: '', judgePrompt: '', pickPrompt: '', rule: '' },
-    overhear: { auto: false, every: 10, scan: 30, model: '', muffle: true, lines: 6, inject: false, depth: 4, keep: 3, injectLetters: false, letterDepth: 4, letterKeep: 2, preset: 'own', presetChosen: false, wherePrompt: '', doorPrompt: '', letterPrompt: '', compress: true, compressOver: 400, sceneTime: false, announce: true, sceneCast: true, onClock: true, voices: true, aftermath: true, chronicle: true, digest: true, faces: true, injectWhere: false, whereDepth: 6, afterPrompt: '', chroniclePrompt: '', routinePrompt: '', briefPrompt: '', briefs: {} },
+    overhear: { auto: false, every: 10, scan: 30, model: '', muffle: true, lines: 6, inject: false, depth: 4, keep: 3, injectLetters: false, letterDepth: 4, letterKeep: 2, preset: 'own', presetChosen: false, wherePrompt: '', doorPrompt: '', letterPrompt: '', compress: true, compressOver: 400, sceneTime: false, announce: true, sceneCast: true, onClock: true, voices: true, aftermath: true, chronicle: true, digest: true, visits: false, bonds: true, toDiary: false, faces: true, injectWhere: false, whereDepth: 6, afterPrompt: '', chroniclePrompt: '', routinePrompt: '', briefPrompt: '', briefs: {} },
     ambience: { enabled: false, volume: 40, room: true, padAlt: false, music: true, musicVol: 55, prompt: '', sceneLines: 1, library: [] }
 };
 
@@ -3614,6 +3616,7 @@ function detectImageMode() {
     return 'openai';
 }
 
+const imgNoB64 = new Set();   // image services that refuse response_format (asked once, remembered for the session)
 async function callImageAI(prompt) {
     const cfg = imagesUse();
     if (!cfg.apiUrl || !cfg.model) throw new Error('Image API not configured');
@@ -3676,6 +3679,8 @@ async function callImageAI(prompt) {
     //   2: size + width + height   1: size only (what api.navy documents)   0: neither
     const doPost = async (level) => {
         const body = { model: cfg.model, prompt, n: 1 };
+        // (1.10.17) the picture itself, not a link: a lent link expires and cannot be copied to the folder
+        if (!imgNoB64.has(base)) body.response_format = 'b64_json';
         const d = parseSize(cfg.size);
         if (level >= 1 && cfg.size) body.size = cfg.size;
         if (level >= 2 && d) { body.width = d.w; body.height = d.h; }   // some proxies read these instead
@@ -3687,6 +3692,11 @@ async function callImageAI(prompt) {
     };
 
     let resp = await doPost(2);
+    // a service that does not take response_format (gpt-image answers with the picture anyway): asked again without it
+    if (!resp.ok && (resp.status === 400 || resp.status === 422) && !imgNoB64.has(base)) {
+        let txt = ''; try { txt = JSON.stringify(await resp.clone().json()); } catch (e) {}
+        if (/response_format/i.test(txt)) { imgNoB64.add(base); resp = await doPost(2); }
+    }
     // Step down one field at a time: an undocumented width/height must not cost the
     // documented size. Some models also reject a non-standard size (e.g. 1024x576),
     // and only then is the size itself given up.
@@ -3823,6 +3833,39 @@ function dropTimeImages(sub) {
     delete sub.timeImages;
     delete sub.timeBgFiles;
 }
+/* (1.10.15) A picture a service only lends — a link that stops opening after a while (NagaAI keeps its
+   pictures for a short time) — is taken home the moment it is drawn, so a room can be edited later
+   (times of day, seasons). A room whose link has already gone is read from its copy in the
+   backgrounds folder when there is one; otherwise it is said plainly that the picture must be drawn again. */
+function blobToDataUrl(blob) {
+    return new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(blob); });
+}
+async function keepImage(img) {
+    if (!img || img.b64 || !img.url || !/^https?:/i.test(String(img.url))) return img;
+    try {
+        const r = await fetch(img.url);
+        if (r.ok) { const b = await r.blob(); if (/^image\//i.test(b.type) || b.size > 2000) return { b64: await blobToDataUrl(b) }; }
+    } catch (e) { /* this site does not let the page read it: the link is kept as it was */ }
+    return img;
+}
+// the picture to send for editing: { src } — a data URL, or a link the service may still open — or { gone } / {}
+async function editSource(sub, ref) {
+    const d = await refToDataUrl(ref);
+    if (d) return { src: d };
+    let gone = false;
+    if (/^https?:/i.test(String(ref))) {
+        try {
+            const r = await fetch(ref);
+            if (r.ok) { const b = await r.blob(); if (/^image\//i.test(b.type) || b.size > 2000) return { src: await blobToDataUrl(b) }; }
+            else if ([403, 404, 410].includes(r.status)) gone = true;
+        } catch (e) { /* cannot be read from the page: the service may still open it */ }
+    }
+    if (sub && ref === sub.image && sub.bgFile) {
+        try { const r = await fetch('/backgrounds/' + encodeURIComponent(sub.bgFile)); if (r.ok) return { src: await blobToDataUrl(await r.blob()) }; } catch (e) { /* not there */ }
+    }
+    if (gone) return { gone: true };
+    return /^https?:/i.test(String(ref)) ? { src: String(ref) } : {};
+}
 async function refToDataUrl(ref) {
     if (!ref) return null;
     if (String(ref).startsWith('idb:')) return await idbGet(String(ref).slice(4));
@@ -3926,7 +3969,12 @@ async function callImageEdit(src, prompt) {
         fd.append('n', '1');
         if (cfg.size) fd.append('size', cfg.size);
         fd.append('image', blob, 'room.png');
-        const resp = await fetch(base + '/images/edits', { method: 'POST', headers: auth, body: fd });
+        if (!imgNoB64.has(base)) fd.append('response_format', 'b64_json');
+        let resp = await fetch(base + '/images/edits', { method: 'POST', headers: auth, body: fd });
+        if (!resp.ok && [400, 422].includes(resp.status) && !imgNoB64.has(base)) {
+            let txt = ''; try { txt = JSON.stringify(await resp.clone().json()); } catch (e) {}
+            if (/response_format/i.test(txt)) { imgNoB64.add(base); fd.delete('response_format'); resp = await fetch(base + '/images/edits', { method: 'POST', headers: auth, body: fd }); }
+        }
         if (resp.ok) {
             const j = await resp.json();
             const got = pickImageFrom(j); if (got) return got;
@@ -3952,13 +4000,56 @@ async function callImageEdit(src, prompt) {
     try { return await viaChat(); }
     catch (e) { errs.push('chat: ' + ((e && e.message) || e)); console.warn('[RPG Map] time of day — every way refused:', errs); throw new Error(errs.join(' · ')); }
 }
+/* (1.10.16) The room's own picture (★) drawn again from another time of day — when the day came out worse than
+   the night, say. Same prompt as every time of day; the other times stay as they are. */
+function baseRedoFrom(sub) {
+    const base = roomBasePart(sub), made = TOD_PARTS.filter(p => p !== base && sub.timeImages && sub.timeImages[p]);
+    if (!made.length) return '';
+    const pin = mapState && mapState.todPin, now = roomPartNow();
+    return made.includes(pin) ? pin : made.includes(now) ? now : made[0];
+}
+async function remakeBaseImage(sub, fromPart) {
+    const cfg = imagesUse();
+    if (!cfg.enabled || !cfg.apiUrl || !cfg.model) { toastr.warning(t('toast_img_disabled')); return; }
+    const ref = sub && sub.timeImages && sub.timeImages[fromPart];
+    if (!ref) return;
+    const myChat = getContext().chatId, baseRef = sub.image, part = roomBasePart(sub);
+    const es = await editSource(sub, ref);
+    if (!es.src) { toastr.error(t(es.gone ? 'tod_gone' : 'tod_nosrc')); return; }
+    try {
+        const img = await keepImage(await callImageEdit(es.src, todPrompt(part)));
+        if (!ownsChat(myChat) || sub.image !== baseRef) return;
+        if (img.b64) {
+            const key = 'img_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+            await idbSet(key, img.b64);
+            if (sub.imageKey) idbDel(sub.imageKey);
+            sub.imageKey = key; sub.image = 'idb:' + key;
+        } else if (img.url) {
+            if (sub.imageKey) { idbDel(sub.imageKey); sub.imageKey = null; }
+            sub.image = img.url;
+        } else return;
+        if (cfg.saveToBgFolder) {
+            try {
+                const safe = String(sub.name || 'room').toLowerCase().replace(/[^a-z0-9а-яё]+/gi, '_').replace(/^_+|_+$/g, '').slice(0, 32) || 'room';
+                sub.bgFile = await uploadBgToST(img.b64 || img.url, `rpg_${safe}_${Math.random().toString(36).slice(2, 6)}.png`);
+            } catch (e) { console.warn('[RPG Map] room picture: folder copy failed', e); toastr.warning(t(e && e.link ? 'toast_bg_link' : 'toast_bg_upload_fail')); }
+        }
+        saveMapState();
+        toastr.success(t('tod_done'));
+        if (mapState.activeSubloc === sub) applyRoomBackground(sub);
+    } catch (e) {
+        console.warn('[RPG Map] room picture from', fromPart, e);
+        toastr.error(t('tod_fail', { part: t('tod_' + part), err: describeAiError(e) }));
+    }
+}
 async function makeTimeImages(sub, onStep, only = null, redo = false) {
     const cfg = imagesUse();
     if (!cfg.enabled || !cfg.apiUrl || !cfg.model) { toastr.warning(t('toast_img_disabled')); return; }
     if (!sub || !sub.image) return;
     const myChat = getContext().chatId;
-    const src = (await refToDataUrl(sub.image)) || (/^https?:/.test(String(sub.image)) ? sub.image : null);
-    if (!src) { toastr.error(t('tod_nosrc')); return; }
+    const es = await editSource(sub, sub.image);
+    const src = es.src;
+    if (!src) { toastr.error(t(es.gone ? 'tod_gone' : 'tod_nosrc')); return; }
     const baseRef = sub.image;
     const basePart = roomBasePart(sub);
     let made = 0;
@@ -3969,7 +4060,7 @@ async function makeTimeImages(sub, onStep, only = null, redo = false) {
         if (!redo && sub.timeImages && sub.timeImages[part]) continue;
         if (onStep) onStep(part);
         try {
-            const img = await callImageEdit(src, todPrompt(part));
+            const img = await keepImage(await callImageEdit(src, todPrompt(part)));
             if (!ownsChat(myChat) || sub.image !== baseRef) return;     // chat changed, or the picture itself was replaced
             let ref = null;
             if (img.b64) { const key = 'tod_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8); await idbSet(key, img.b64); ref = 'idb:' + key; }
@@ -3984,7 +4075,7 @@ async function makeTimeImages(sub, onStep, only = null, redo = false) {
                     const safe = String(sub.name || 'room').toLowerCase().replace(/[^a-z0-9а-яё]+/gi, '_').replace(/^_+|_+$/g, '').slice(0, 32) || 'room';
                     const file = await uploadBgToST(img.b64 || img.url, `rpg_${safe}_${part}_${Math.random().toString(36).slice(2, 6)}.png`);
                     sub.timeBgFiles = Object.assign({}, sub.timeBgFiles || {}, { [part]: file });
-                } catch (e) { console.warn('[RPG Map] time of day: folder copy failed', e); toastr.warning(t('toast_bg_upload_fail')); }
+                } catch (e) { console.warn('[RPG Map] time of day: folder copy failed', e); toastr.warning(t(e && e.link ? 'toast_bg_link' : 'toast_bg_upload_fail')); }
             }
             saveMapState();
             made++;
@@ -4010,7 +4101,7 @@ async function storeVariant(img, sub, tag, oldRef) {
         try {
             const safe = String(sub.name || 'room').toLowerCase().replace(/[^a-z0-9а-яё]+/gi, '_').replace(/^_+|_+$/g, '').slice(0, 32) || 'room';
             file = await uploadBgToST(img.b64 || img.url, `rpg_${safe}_${tag}_${Math.random().toString(36).slice(2, 6)}.png`);
-        } catch (e) { console.warn('[RPG Map] folder copy failed', e); toastr.warning(t('toast_bg_upload_fail')); }
+        } catch (e) { console.warn('[RPG Map] folder copy failed', e); toastr.warning(t(e && e.link ? 'toast_bg_link' : 'toast_bg_upload_fail')); }
     }
     return { ref, file };
 }
@@ -4022,15 +4113,16 @@ async function makeSeasonImages(sub, onStep, only = null, redo = false) {
     if (!cfg.enabled || !cfg.apiUrl || !cfg.model) { toastr.warning(t('toast_img_disabled')); return; }
     if (!sub || !sub.image) return;
     const myChat = getContext().chatId;
-    const src = (await refToDataUrl(sub.image)) || (/^https?:/.test(String(sub.image)) ? sub.image : null);
-    if (!src) { toastr.error(t('tod_nosrc')); return; }
+    const es = await editSource(sub, sub.image);
+    const src = es.src;
+    if (!src) { toastr.error(t(es.gone ? 'tod_gone' : 'tod_nosrc')); return; }
     const baseRef = sub.image;
     let made = 0;
     for (const season of (only || SEASONS)) {
         if (!redo && sub.seasonImages && sub.seasonImages[season]) continue;
         if (onStep) onStep(season);
         try {
-            const img = await callImageEdit(src, seasonPrompt(season));
+            const img = await keepImage(await callImageEdit(src, seasonPrompt(season)));
             if (!ownsChat(myChat) || sub.image !== baseRef) return;
             const got = await storeVariant(img, sub, season, sub.seasonImages && sub.seasonImages[season]);
             if (!got) continue;
@@ -4058,11 +4150,12 @@ async function makeSeasonTimes(sub, part, onStep, only = null, redo = false) {
         if (onStep) onStep(season);
         // from the season's own picture when it has one (its snow, its leaves), else from the room's picture
         const fromRef = (sub.seasonImages && sub.seasonImages[season]) || sub.image;
-        const src = (await refToDataUrl(fromRef)) || (/^https?:/.test(String(fromRef)) ? fromRef : null);
-        if (!src) { toastr.error(t('tod_nosrc')); return; }
+        const es = await editSource(sub, fromRef);
+        const src = es.src;
+        if (!src) { toastr.error(t(es.gone ? 'tod_gone' : 'tod_nosrc')); return; }
         try {
             const prompt = sub.seasonImages && sub.seasonImages[season] ? todPrompt(part) : seasonTimePrompt(season, part);
-            const img = await callImageEdit(src, prompt);
+            const img = await keepImage(await callImageEdit(src, prompt));
             if (!ownsChat(myChat) || sub.image !== baseRef) return;
             const old = sub.seasonTimes && sub.seasonTimes[season] && sub.seasonTimes[season][part];
             const got = await storeVariant(img, sub, `${season}_${part}`, old);
@@ -4296,7 +4389,7 @@ Output strictly JSON: { "scene": "..." } — a short English phrase (4-12 words)
             .split('{WEATHER}').join(weatherVal || cfg.weather || '')
             .split('{SIZE}').join(cfg.size || '1024x576');
 
-        const img = await callImageAI(prompt);
+        const img = await keepImage(await callImageAI(prompt));
         if (!ownsChat(myChat)) return;   // chat changed during the request
 
         // the times of day were made from the old picture: they go with it
@@ -4329,7 +4422,7 @@ Output strictly JSON: { "scene": "..." } — a short English phrase (4-12 words)
                     sub.bgFile = returned;
                     toastr.success(t('toast_bg_uploaded'));
                 }
-            } catch (e) { console.warn('bg folder save failed:', e); toastr.warning(t('toast_bg_upload_fail')); }
+            } catch (e) { console.warn('bg folder save failed:', e); toastr.warning(t(e && e.link ? 'toast_bg_link' : 'toast_bg_upload_fail')); }
         }
 
         saveMapState();
@@ -4423,6 +4516,106 @@ function applyRoomImageSrc(sub) {
     }
 }
 
+/* (1.10.18) one time of day or one season deleted on its own (before: only all of them at once).
+   A season takes with it the times of day that were made from it. */
+function dropOneVariant(sub, kind, key) {
+    const del = ref => { if (ref && String(ref).startsWith('idb:')) idbDel(String(ref).slice(4)); };
+    if (kind === 'season') {
+        del(sub.seasonImages && sub.seasonImages[key]);
+        if (sub.seasonImages) { delete sub.seasonImages[key]; if (!Object.keys(sub.seasonImages).length) delete sub.seasonImages; }
+        if (sub.seasonBgFiles) { delete sub.seasonBgFiles[key]; if (!Object.keys(sub.seasonBgFiles).length) delete sub.seasonBgFiles; }
+        if (sub.seasonTimes && sub.seasonTimes[key]) { Object.values(sub.seasonTimes[key]).forEach(del); delete sub.seasonTimes[key]; if (!Object.keys(sub.seasonTimes).length) delete sub.seasonTimes; }
+        if (mapState.seasonPin === key) mapState.seasonPin = '';
+    } else {
+        del(sub.timeImages && sub.timeImages[key]);
+        if (sub.timeImages) { delete sub.timeImages[key]; if (!Object.keys(sub.timeImages).length) delete sub.timeImages; }
+        if (sub.timeBgFiles) { delete sub.timeBgFiles[key]; if (!Object.keys(sub.timeBgFiles).length) delete sub.timeBgFiles; }
+        if (mapState.todPin === key) mapState.todPin = '';
+    }
+    saveMapState();
+}
+// the small pictures on the strips: from the store or the address, only real pictures
+function loadTileThumbs(root) {
+    root.querySelectorAll('.rpg-tile-pic[data-ref]').forEach(async el => {
+        const ref = el.getAttribute('data-ref');
+        if (!ref) return;
+        let src = null;
+        try { src = String(ref).startsWith('idb:') ? await idbGet(String(ref).slice(4)) : ref; } catch (e) { src = null; }
+        if (!src || !/^(data:image\/(png|jpe?g|webp|gif);|https?:\/\/)/i.test(String(src)) || !el.isConnected) return;
+        el.style.backgroundImage = `url("${String(src).replace(/["\\\n\r]/g, '')}")`;
+        el.classList.add('on');
+    });
+}
+function closeTileMenu() {
+    document.querySelectorAll('.rpg-tile-menu').forEach(m => m.remove());
+    document.removeEventListener('pointerdown', tileMenuOutside, true);
+    document.removeEventListener('keydown', tileMenuKey, true);
+}
+function tileMenuOutside(e) { if (!e.target.closest('.rpg-tile-menu, .rpg-tile-more')) closeTileMenu(); }
+function tileMenuKey(e) {
+    const m = document.querySelector('.rpg-tile-menu');
+    if (!m) return;
+    if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); const back = m.parentElement && m.parentElement.querySelector('.rpg-tile-more'); closeTileMenu(); if (back) back.focus(); return; }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        const items = [...m.querySelectorAll('[role="menuitem"]')]; const i = items.indexOf(document.activeElement);
+        const n = items[(i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length]; if (n) n.focus();
+    }
+}
+function openTileMenu(btn, sub, blockIndex, locName, blockName) {
+    const wasOpen = btn.parentElement.querySelector('.rpg-tile-menu');
+    closeTileMenu();
+    if (wasOpen) return;
+    const imgOn = settings.images.enabled;
+    const part = btn.getAttribute('data-part'), season = btn.getAttribute('data-season');
+    const isSea = SEASONS.includes(season);
+    if (!isSea && !TOD_PARTS.includes(part)) return;
+    const key = isSea ? season : part;
+    const base = !isSea && part === roomBasePart(sub);
+    const has = isSea ? !!(sub.seasonImages && sub.seasonImages[season]) : (base || !!(sub.timeImages && sub.timeImages[part]));
+    const pinned = isSea ? mapState.seasonPin === season : mapState.todPin === part;
+    const name = t((isSea ? 'sea_' : 'tod_') + key);
+    const items = [];
+    if (has) items.push(pinned ? ['follow', 'fa-rotate-left', t('m_follow')] : ['show', 'fa-eye', t('m_show')]);
+    if (base) {
+        const from = imgOn ? baseRedoFrom(sub) : '';
+        if (from) items.push(['base', 'fa-rotate', t('tod_base_redo', { part: name, from: t('tod_' + from) }), from]);
+        items.push(['roomfile', 'fa-folder-open', t('m_room_file')]);
+    } else {
+        if (imgOn) items.push(has ? ['redo', 'fa-rotate', t('m_redo')] : ['make', 'fa-wand-magic-sparkles', t('m_make')]);
+        items.push(['file', 'fa-folder-open', t('m_file')]);
+        if (has) items.push(['del', 'fa-trash', t('m_del'), '', 'danger']);
+    }
+    const menu = document.createElement('div');
+    menu.className = 'rpg-tile-menu';
+    menu.setAttribute('role', 'menu');
+    menu.setAttribute('aria-label', name);
+    menu.innerHTML = items.map(([act, icon, label, from, cls]) => `<button type="button" role="menuitem" class="rpg-tile-mi${cls ? ' ' + cls : ''}" data-act="${act}"${from ? ` data-from="${from}"` : ''}><i class="fa-solid ${icon}" aria-hidden="true"></i> ${escapeHtml(label)}</button>`).join('');
+    btn.parentElement.appendChild(menu);
+    // keep it inside the card
+    const card = btn.closest('.rpg-info-scroll') || btn.closest('#rpg-map-info-content');
+    if (card) { const r = menu.getBoundingClientRect(), c = card.getBoundingClientRect(); if (r.right > c.right - 4) menu.classList.add('to-left'); }
+    const again = () => { if (ownsChat(getContext().chatId)) { selectSublocation(sub, blockIndex, locName, blockName); if (mapState.activeSubloc === sub) applyRoomBackground(sub); } };
+    menu.addEventListener('click', async e => {
+        const it = e.target.closest('[data-act]');
+        if (!it) return;
+        e.stopPropagation();
+        const act = it.dataset.act;
+        closeTileMenu();
+        const tileEl = btn.closest('.rpg-tile');
+        const busy = () => tileEl && tileEl.classList.add('busy');
+        if (act === 'show') { if (isSea) mapState.seasonPin = season; else mapState.todPin = part; saveMapState(); again(); }
+        else if (act === 'follow') { if (isSea) mapState.seasonPin = ''; else mapState.todPin = ''; saveMapState(); again(); }
+        else if (act === 'base') { busy(); try { await remakeBaseImage(sub, it.dataset.from); } finally { again(); } }
+        else if (act === 'roomfile') chooseRoomImageFile(sub, blockIndex, locName, blockName);
+        else if (act === 'file') chooseVariantFile(sub, isSea ? 'season' : 'time', key, again);
+        else if (act === 'make' || act === 'redo') { busy(); try { if (isSea) await makeSeasonImages(sub, null, [season], act === 'redo'); else await makeTimeImages(sub, null, [part], act === 'redo'); } finally { again(); } }
+        else if (act === 'del') { dropOneVariant(sub, isSea ? 'season' : 'time', key); toastr.info(t('m_deleted', { name })); again(); }
+    });
+    setTimeout(() => { document.addEventListener('pointerdown', tileMenuOutside, true); document.addEventListener('keydown', tileMenuKey, true); }, 0);
+    const first = menu.querySelector('[role="menuitem"]'); if (first) first.focus({ preventScroll: true });
+}
+
 function buildImageControls(sub) {
     const imgOn = settings.images.enabled;
     const bgOn = settings.images.syncBackground;
@@ -4440,57 +4633,59 @@ function buildImageControls(sub) {
                 return `<option value="${escapeHtml(v || '')}" title="${escapeHtml(v || '')}" ${v === selected ? 'selected' : ''}>${escapeHtml(label)}</option>`;
             }).join('');
         };
-        const genLabel = sub.image ? t('btn_regen_image') : t('btn_gen_image');
         inner += `
             <div class="rpg-img-tw">
-                <select id="rpg-room-img-time" class="rpg-room-prompt" title="${t('img_time')}">${opts(IMG_TIME_PRESETS, IMG_TIME_LABELS, cur.time, t('img_time'))}</select>
-                <select id="rpg-room-img-weather" class="rpg-room-prompt" title="${t('img_weather')}">${opts(IMG_WEATHER_PRESETS, IMG_WEATHER_LABELS, cur.weather, t('img_weather'))}</select>
-            </div>
-            <button class="rpg-travel-btn rpg-btn-ai-gen" id="rpg-gen-image"><i class="fa-solid fa-image"></i> ${genLabel}</button>
-            <div class="rpg-room-style-name" id="rpg-room-style-name">${escapeHtml(t('style_in_use', { name: effectiveImgStyleName() }))}</div>`;
+                <select id="rpg-room-img-time" class="rpg-room-prompt" title="${t('img_time')}" aria-label="${escapeHtml(t('img_time'))}">${opts(IMG_TIME_PRESETS, IMG_TIME_LABELS, cur.time, t('img_time'))}</select>
+                <select id="rpg-room-img-weather" class="rpg-room-prompt" title="${t('img_weather')}" aria-label="${escapeHtml(t('img_weather'))}">${opts(IMG_WEATHER_PRESETS, IMG_WEATHER_LABELS, cur.weather, t('img_weather'))}</select>
+            </div>`;
     }
-    // Pick any local image as the room's picture (used in the note AND as the
-    // travel background). Available whenever images or background sync is on.
-    inner += `<button class="rpg-travel-btn rpg-btn-edit-desc" id="rpg-pick-image"><i class="fa-solid fa-folder-open"></i> ${t('btn_pick_image')}</button>`;
-    if (sub.image) {
-        inner += `<button class="rpg-travel-btn rpg-btn-edit-desc" id="rpg-remove-image"><i class="fa-solid fa-trash"></i> ${t('btn_remove_image')}</button>`;
-    }
-    // times of day: which exist, and one button for the missing ones (your own pictures need no AI)
+    /* (1.10.18) one quiet row for the picture itself: draw, from a file, remove */
+    inner += `<div class="rpg-quiet-row">`
+        + (imgOn ? `<button class="rpg-quiet-btn" id="rpg-gen-image"><i class="fa-solid fa-image"></i> ${sub.image ? t('btn_regen_image') : t('btn_gen_image')}</button>` : '')
+        + `<button class="rpg-quiet-btn" id="rpg-pick-image"><i class="fa-solid fa-folder-open"></i> ${t('btn_pick_image')}</button>`
+        + (sub.image ? `<button class="rpg-quiet-btn danger" id="rpg-remove-image"><i class="fa-solid fa-trash"></i> ${t('btn_remove_image')}</button>` : '')
+        + `</div>`;
+    if (imgOn) inner += `<div class="rpg-room-style-name" id="rpg-room-style-name">${escapeHtml(t('style_in_use', { name: effectiveImgStyleName() }))}</div>`;
+    /* (1.10.18) THE STRIPS: the times of day (and the seasons) as small pictures. A click shows one (again:
+       back to the Scene Card); a missing one is made. «⋯» on each: show, make again, your own file, delete
+       only this one — and for the room's own picture, draw it again from another time. */
+    const tile = (o) => `<span class="rpg-tod-item rpg-tile${o.has ? ' has' : ''}${o.now ? ' now' : ''}${o.pin ? ' pinned' : ''}">`
+        + `<button type="button" class="rpg-tod-chip rpg-tile-btn${o.sea ? ' rpg-sea-chip' : ''}${o.has ? ' has' : ''}${o.now ? ' now' : ''}${o.pin ? ' pinned' : ''}" ${o.attr} title="${escapeHtml(o.tip)}" aria-label="${escapeHtml(o.label + ' — ' + o.tip)}">`
+        + `<span class="rpg-tile-pic" data-ref="${o.has ? escapeHtml(o.ref || '') : ''}">${o.has ? '' : '<i class="fa-solid fa-plus" aria-hidden="true"></i>'}</span>`
+        + `<span class="rpg-tile-lab">${o.pin ? '<i class="fa-solid fa-thumbtack rpg-tod-pinico" aria-hidden="true"></i> ' : ''}${escapeHtml(o.label)}${o.base ? ' ★' : ''}</span></button>`
+        + `<button type="button" class="rpg-tile-more" ${o.attr} title="${escapeHtml(t('tile_more', { name: o.label }))}" aria-label="${escapeHtml(t('tile_more', { name: o.label }))}" aria-haspopup="menu"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i></button></span>`;
     if (sub.image) {
         const basePart = roomBasePart(sub);
         const now = roomPartNow();
         const pin = TOD_PARTS.includes(mapState.todPin) ? mapState.todPin : '';
-        const chips = TOD_PARTS.map(p => {
+        const tiles = TOD_PARTS.map(p => {
             const has = p === basePart || !!(sub.timeImages && sub.timeImages[p]);
             const tip = !has ? (imgOn ? t('tod_make_one') : t('tod_own_one')) : p === pin ? t('tod_pinned') : t('tod_pin');
-            const redo = imgOn && has && p !== basePart ? `<span class="rpg-tod-redo" data-part="${p}" role="button" tabindex="0" title="${escapeHtml(t('tod_redo'))}">↻</span>` : '';
-            const own = p !== basePart ? `<span class="rpg-tod-file" data-part="${p}" role="button" tabindex="0" title="${escapeHtml(t('tod_own'))}" aria-label="${escapeHtml(t('tod_own'))}">📁</span>` : '';
-            return `<span class="rpg-tod-item"><button type="button" class="rpg-tod-chip${has ? ' has' : ''}${p === now ? ' now' : ''}${p === pin ? ' pinned' : ''}" data-part="${p}" title="${escapeHtml(tip)}">${p === pin ? '📌 ' : ''}${escapeHtml(t('tod_' + p))}${p === basePart ? ' ★' : has ? ' ✓' : ''}</button>${redo}${own}</span>`;
+            return tile({ has, now: p === now, pin: p === pin, base: p === basePart, label: t('tod_' + p), tip, attr: `data-part="${p}"`, ref: p === basePart ? sub.image : (sub.timeImages && sub.timeImages[p]) });
         }).join('');
         const missing = TOD_PARTS.some(p => p !== basePart && !(sub.timeImages && sub.timeImages[p]));
-        inner += `<div class="rpg-tod-row">${chips}</div>`;
-        if (missing && imgOn) inner += `<button class="rpg-travel-btn rpg-btn-ai-gen" id="rpg-tod-make"><i class="fa-solid fa-circle-half-stroke"></i> ${t('tod_btn')}</button>`;
-        if (sub.timeImages && Object.keys(sub.timeImages).length) inner += `<button class="rpg-travel-btn rpg-btn-edit-desc" id="rpg-tod-remove"><i class="fa-solid fa-xmark"></i> ${t('tod_remove')}</button>`;
-        // seasons: a second row, only when switched on in the settings
+        const acts = (missing && imgOn ? `<button type="button" class="rpg-strip-act" id="rpg-tod-make"><i class="fa-solid fa-wand-magic-sparkles"></i> ${t('strip_make_missing')}</button>` : '')
+            + (sub.timeImages && Object.keys(sub.timeImages).length ? `<button type="button" class="rpg-strip-act danger" id="rpg-tod-remove" title="${escapeHtml(t('tod_remove'))}"><i class="fa-solid fa-xmark"></i> ${t('strip_remove_all')}</button>` : '');
+        inner += `<div class="rpg-strip"><div class="rpg-strip-head"><span class="rpg-strip-name">${t('strip_tod')}</span><span class="rpg-strip-acts">${acts}</span></div><div class="rpg-tod-row rpg-strip-row">${tiles}</div></div>`;
+        // seasons: a second strip, only when switched on in the settings
         const mode = seasonMode();
         if (mode !== 'off') {
             const sNow = roomSeasonNow();
             const sPin = SEASONS.includes(mapState.seasonPin) ? mapState.seasonPin : '';
-            const sChips = SEASONS.map(x => {
+            const sTiles = SEASONS.map(x => {
                 const has = !!(sub.seasonImages && sub.seasonImages[x]);
                 const tip = !has ? (imgOn ? t('tod_make_one') : t('tod_own_one')) : x === sPin ? t('tod_pinned') : t('tod_pin');
-                const redo = imgOn && has ? `<span class="rpg-tod-redo rpg-sea-redo" data-season="${x}" role="button" tabindex="0" title="${escapeHtml(t('tod_redo'))}">↻</span>` : '';
-                const own = `<span class="rpg-tod-file rpg-sea-file" data-season="${x}" role="button" tabindex="0" title="${escapeHtml(t('tod_own'))}" aria-label="${escapeHtml(t('tod_own'))}">📁</span>`;
-                return `<span class="rpg-tod-item"><button type="button" class="rpg-tod-chip rpg-sea-chip${has ? ' has' : ''}${x === sNow ? ' now' : ''}${x === sPin ? ' pinned' : ''}" data-season="${x}" title="${escapeHtml(tip)}">${x === sPin ? '📌 ' : ''}${escapeHtml(t('sea_' + x))}${has ? ' ✓' : ''}</button>${redo}${own}</span>`;
+                return tile({ sea: true, has, now: x === sNow, pin: x === sPin, label: t('sea_' + x), tip, attr: `data-season="${x}"`, ref: sub.seasonImages && sub.seasonImages[x] });
             }).join('');
-            inner += `<div class="rpg-tod-row rpg-sea-row">${sChips}</div>`;
-            if (imgOn && SEASONS.some(x => !(sub.seasonImages && sub.seasonImages[x]))) inner += `<button class="rpg-travel-btn rpg-btn-ai-gen" id="rpg-sea-make"><i class="fa-solid fa-leaf"></i> ${t('sea_btn')}</button>`;
+            let sActs = '';
+            if (imgOn && SEASONS.some(x => !(sub.seasonImages && sub.seasonImages[x]))) sActs += `<button type="button" class="rpg-strip-act" id="rpg-sea-make" title="${escapeHtml(t('sea_btn'))}"><i class="fa-solid fa-wand-magic-sparkles"></i> ${t('strip_make_missing')}</button>`;
             // the full cycle: every season for the time of day now shown (morning, evening or night)
             if (imgOn && mode === 'full' && now && now !== basePart) {
                 const done = SEASONS.filter(x => sub.seasonTimes && sub.seasonTimes[x] && sub.seasonTimes[x][now]).length;
-                if (done < SEASONS.length) inner += `<button class="rpg-travel-btn rpg-btn-ai-gen" id="rpg-sea-time-make" data-part="${now}"><i class="fa-solid fa-circle-half-stroke"></i> ${escapeHtml(t('sea_all_for', { part: t('tod_' + now) }))} (${done}/${SEASONS.length})</button>`;
+                if (done < SEASONS.length) sActs += `<button type="button" class="rpg-strip-act" id="rpg-sea-time-make" data-part="${now}"><i class="fa-solid fa-circle-half-stroke"></i> ${escapeHtml(t('sea_all_for', { part: t('tod_' + now) }))} (${done}/${SEASONS.length})</button>`;
             }
-            if (sub.seasonImages || sub.seasonTimes) inner += `<button class="rpg-travel-btn rpg-btn-edit-desc" id="rpg-sea-remove"><i class="fa-solid fa-xmark"></i> ${t('sea_remove')}</button>`;
+            if (sub.seasonImages || sub.seasonTimes) sActs += `<button type="button" class="rpg-strip-act danger" id="rpg-sea-remove" title="${escapeHtml(t('sea_remove'))}"><i class="fa-solid fa-xmark"></i> ${t('strip_remove_all')}</button>`;
+            inner += `<div class="rpg-strip rpg-sea-strip"><div class="rpg-strip-head"><span class="rpg-strip-name">${t('strip_sea')}</span><span class="rpg-strip-acts">${sActs}</span></div><div class="rpg-tod-row rpg-sea-row rpg-strip-row">${sTiles}</div></div>`;
         }
     }
     return `<div class="rpg-img-controls">${inner}</div>`;
@@ -4739,7 +4934,9 @@ async function sceneEnter(sub) {
 }
 // (experimental) upload a generated image into ST's backgrounds/ folder
 async function uploadBgToST(dataUrl, filename) {
-    const blob = await (await fetch(dataUrl)).blob();
+    let blob;
+    try { const r = await fetch(dataUrl); if (!r.ok) throw new Error(String(r.status)); blob = await r.blob(); }
+    catch (e) { if (/^https?:/i.test(String(dataUrl))) { const err = new Error('link'); err.link = true; throw err; } throw e; }
     const fd = new FormData();
     fd.append('avatar', blob, filename);   // ST's background upload uses the generic file field
     const ctx = getContext();
@@ -4998,33 +5195,24 @@ function selectSublocation(sub, blockIndex, locName = "", blockName = "") {
     if (isLocked) {
         html += `<button class="rpg-travel-btn rpg-btn-unlock" id="rpg-unlock-action"><i class="fa-solid fa-key"></i> ${t('btn_open_door')}</button>`;
     } else {
-        html += `<input type="text" id="rpg-room-prompt" class="rpg-room-prompt" placeholder="${t('ph_ai_prompt')}">`;
-        if (!hasDesc) {
-            html += `<button class="rpg-travel-btn rpg-btn-ai-gen" id="rpg-ai-gen-desc" data-block="${escapeHtml(blockName)}" data-loc="${escapeHtml(locName)}"><i class="fa-solid fa-wand-magic-sparkles"></i> ${t('btn_gen_desc')}</button>`;
-        } else {
-            html += `<button class="rpg-travel-btn rpg-btn-ai-gen" id="rpg-ai-gen-desc" data-block="${escapeHtml(blockName)}" data-loc="${escapeHtml(locName)}"><i class="fa-solid fa-rotate"></i> ${t('btn_regen_desc')}</button>`;
-        }
+        /* (1.10.18) one loud thing: going there. The description's tools and the rest are a quiet row each. */
+        html += `<div class="rpg-desc-tools"><input type="text" id="rpg-room-prompt" class="rpg-room-prompt" placeholder="${t('ph_ai_prompt')}" aria-label="${escapeHtml(t('ph_ai_prompt'))}">`
+            + `<div class="rpg-quiet-row"><button class="rpg-quiet-btn" id="rpg-ai-gen-desc" data-block="${escapeHtml(blockName)}" data-loc="${escapeHtml(locName)}"><i class="fa-solid ${hasDesc ? 'fa-rotate' : 'fa-wand-magic-sparkles'}"></i> ${hasDesc ? t('btn_regen_desc') : t('btn_gen_desc')}</button>`
+            + `<button class="rpg-quiet-btn" id="rpg-manual-edit-desc"><i class="fa-solid fa-pen"></i> ${t('btn_edit_manual')}</button></div></div>`;
 
         html += buildImageControls(sub);
 
+        html += `<div class="rpg-go">`;
         if (mapState.isSolo) {
-            html += `
-                <button class="rpg-travel-btn rpg-btn-edit-desc" id="rpg-manual-edit-desc"><i class="fa-solid fa-pen"></i> ${t('btn_edit_manual')}</button>
-                <hr class="sysHR" style="margin: 10px 0;">
-                <button class="rpg-travel-btn rpg-btn-together" id="rpg-go-together"><i class="fa-solid fa-users"></i> ${t('btn_call_char')}</button>
-                <button class="rpg-travel-btn rpg-btn-alone" id="rpg-go-alone-move" data-block="${blockIndex}" data-blockname="${escapeHtml(blockName)}" data-loc="${escapeHtml(locName)}"><i class="fa-solid fa-person-walking"></i> ${t('btn_move_alone')}</button>
-            `;
-            if (mapState.activeSubloc && mapState.activeSubloc.name === sub.name) {
-                html += `<button class="rpg-travel-btn rpg-btn-return" id="rpg-go-back-to-char"><i class="fa-solid fa-person-walking-arrow-loop-left"></i> ${t('btn_return_char')}</button>`;
-            }
+            html += `<button class="rpg-travel-btn rpg-btn-alone rpg-go-main" id="rpg-go-alone-move" data-block="${blockIndex}" data-blockname="${escapeHtml(blockName)}" data-loc="${escapeHtml(locName)}"><i class="fa-solid fa-person-walking"></i> ${t('btn_move_alone')}</button>`
+                + `<div class="rpg-quiet-row"><button class="rpg-quiet-btn" id="rpg-go-together"><i class="fa-solid fa-users"></i> ${t('btn_call_char')}</button>`
+                + (mapState.activeSubloc && mapState.activeSubloc.name === sub.name ? `<button class="rpg-quiet-btn" id="rpg-go-back-to-char"><i class="fa-solid fa-person-walking-arrow-loop-left"></i> ${t('btn_return_char')}</button>` : '')
+                + `</div>`;
         } else {
-            html += `
-                <button class="rpg-travel-btn rpg-btn-edit-desc" id="rpg-manual-edit-desc"><i class="fa-solid fa-pen"></i> ${t('btn_edit_manual')}</button>
-                <hr class="sysHR" style="margin: 10px 0;">
-                <button class="rpg-travel-btn rpg-btn-together" id="rpg-go-together"><i class="fa-solid fa-users"></i> ${t('btn_go_together')}</button>
-                <button class="rpg-travel-btn rpg-btn-alone" id="rpg-go-alone"><i class="fa-solid fa-user"></i> ${t('btn_go_alone')}</button>
-            `;
+            html += `<button class="rpg-travel-btn rpg-btn-together rpg-go-main" id="rpg-go-together"><i class="fa-solid fa-users"></i> ${t('btn_go_together')}</button>`
+                + `<div class="rpg-quiet-row"><button class="rpg-quiet-btn" id="rpg-go-alone"><i class="fa-solid fa-user"></i> ${t('btn_go_alone')}</button></div>`;
         }
+        html += `</div>`;
     }
 
     html += `</div>`;
@@ -5059,7 +5247,7 @@ function selectSublocation(sub, blockIndex, locName = "", blockName = "") {
             finally { if (ownsChat(getContext().chatId)) selectSublocation(sub, blockIndex, locName, blockName); }
         });
         // a chip: a made time is shown by hand (again: back to the Scene Card); a missing one is made
-        const todBusy = () => $('.rpg-tod-chip.busy, .rpg-tod-redo.busy, #rpg-tod-make.rpg-img-busy, #rpg-sea-make.rpg-img-busy, #rpg-sea-time-make.rpg-img-busy').length > 0;
+        const todBusy = () => $('.rpg-tile.busy, .rpg-tod-chip.busy, .rpg-tod-redo.busy, #rpg-tod-make.rpg-img-busy, #rpg-sea-make.rpg-img-busy, #rpg-sea-time-make.rpg-img-busy').length > 0;
         $('.rpg-tod-chip').off('click').on('click', async function () {
             const part = $(this).data('part');
             if (!TOD_PARTS.includes(part) || todBusy()) return;
@@ -5088,7 +5276,13 @@ function selectSublocation(sub, blockIndex, locName = "", blockName = "") {
         $('.rpg-tod-redo').off('click keydown').on('click keydown', async function (e) {
             if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
             e.preventDefault(); e.stopPropagation();
-            const part = $(this).data('part');
+            const part = $(this).data('part'), from = $(this).data('from');
+            if (TOD_PARTS.includes(from) && !todBusy()) {
+                $(this).addClass('busy');
+                try { await remakeBaseImage(sub, from); }
+                finally { if (ownsChat(getContext().chatId)) selectSublocation(sub, blockIndex, locName, blockName); }
+                return;
+            }
             if (!TOD_PARTS.includes(part) || todBusy()) return;
             $(this).addClass('busy');
             try { await makeTimeImages(sub, null, [part], true); }
@@ -5150,6 +5344,9 @@ function selectSublocation(sub, blockIndex, locName = "", blockName = "") {
             if (mapState.activeSubloc === sub) applyRoomBackground(sub);
         });
         $('#rpg-pick-image').off('click').on('click', () => chooseRoomImageFile(sub, blockIndex, locName, blockName));
+        // (1.10.18) the strips: their small pictures and the «⋯» menus
+        loadTileThumbs(panel[0]);
+        $('.rpg-tile-more').off('click').on('click', function (e) { e.preventDefault(); e.stopPropagation(); if ($('.rpg-tile.busy').length) return; openTileMenu(this, sub, blockIndex, locName, blockName); });
         applyRoomImageSrc(sub);
         $('#rpg-manual-edit-desc').off('click').on('click', () => {
             const descEl = $('#rpg-info-desc');
@@ -6819,6 +7016,7 @@ async function overhear(names, place, mode) {
             (clock ? `${clock}\n\n` : '') +
             (doing ? `WHAT THEY WERE DOING WHEN LAST SEEN:\n${doing}\n\n` : '') +
             (() => { const ch = names.map(n => { const l = chronicleOf(n).slice(-3).map(x => x.text).join(' '); return l ? `- ${n}: ${l}` : ''; }).filter(Boolean).join('\n'); return ch ? `OFF-SCREEN LATELY:\n${ch}\n\n` : ''; })() +
+            (() => { const bt = ohSettings().bonds !== false ? bondsText(names) : ''; return bt ? `${bt}\n\n` : ''; })() +
             `${ohPrevious(names) ? `OVERHEARD / REPORTED BEFORE:\n${ohPrevious(names)}\n\n` : ''}` +
             `THE STORY SO FAR (latest last, the player is elsewhere):\n${ohStoryTail()}`;
         if (mode === 'door') {
@@ -7090,6 +7288,53 @@ const routineOpen = new Set();                  // rows whose routine editor is 
 /* quiet = redrawn after something done INSIDE the view (a place chosen, a pin,
    a name added). Only opening the view is a transition and plays its entrance;
    replaying it on every click made the whole list blink. The scroll stays put. */
+/* (1.10.20) the bonds between the people of the house: read, change, delete, add */
+function bondsHtml(cast) {
+    if (ohSettings().bonds === false) return '';
+    const list = bondsAll();
+    const opts = sel => cast.map(c => `<option value="${escapeHtml(c.name)}"${sel === c.name ? ' selected' : ''}>${escapeHtml(c.name)}</option>`).join('');
+    const rows = list.map((x, i) => {
+        const age = bondAge(x), cool = age > BOND_FRESH_DAYS;
+        return `<div class="rpg-bond-row${cool ? ' cool' : ''}" data-i="${i}"><span class="rpg-bond-pair">${escapeHtml(x.a)} ↔ ${escapeHtml(x.b)}</span>`
+            + `<span class="rpg-bond-state">${escapeHtml(x.state)}</span><small class="rpg-bond-age" title="${cool ? escapeHtml(t('bond_cool')) : ''}">${escapeHtml(age === 0 ? t('bond_today') : t('bond_days', { n: age }))}${cool ? ' · ' + escapeHtml(t('bond_cool')) : ''}</small>`
+            + `<span class="rpg-bond-acts"><button type="button" class="rpg-bond-edit" title="${escapeHtml(t('bond_edit'))}" aria-label="${escapeHtml(t('bond_edit') + ': ' + x.a + ' ↔ ' + x.b)}"><i class="fa-solid fa-pen" aria-hidden="true"></i></button>`
+            + `<button type="button" class="rpg-bond-del" title="${escapeHtml(t('bond_del'))}" aria-label="${escapeHtml(t('bond_del') + ': ' + x.a + ' ↔ ' + x.b)}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></span></div>`;
+    }).join('');
+    const add = cast.length >= 2 ? `<div class="rpg-bond-add"><select class="text_pole rpg-bond-a" aria-label="${escapeHtml(t('bond_add'))}">${opts(cast[0].name)}</select><span aria-hidden="true">↔</span><select class="text_pole rpg-bond-b" aria-label="${escapeHtml(t('bond_add'))}">${opts(cast[1].name)}</select>`
+        + `<input type="text" class="text_pole rpg-bond-new" maxlength="120" placeholder="${escapeHtml(t('bond_state_ph'))}" aria-label="${escapeHtml(t('bond_state_ph'))}"><button type="button" class="rpg-bond-go" title="${escapeHtml(t('bond_add'))}" aria-label="${escapeHtml(t('bond_add'))}"><i class="fa-solid fa-plus" aria-hidden="true"></i></button></div>` : '';
+    return `<div class="rpg-bonds"><div class="rpg-where-h">${escapeHtml(t('bonds_title'))}</div>${rows || `<div class="rpg-bond-none">${escapeHtml(t('bonds_none'))}</div>`}${add}</div>`;
+}
+function bindBonds(view) {
+    view.on('click', '.rpg-bond-del', function () {
+        const x = bondsAll()[Number($(this).closest('.rpg-bond-row').data('i'))];
+        if (!x) return;
+        mapState.bonds = bondsAll().filter(y => y !== x); saveMapState(); renderWhereView(true);
+    });
+    view.on('click', '.rpg-bond-edit', function () {
+        const row = $(this).closest('.rpg-bond-row');
+        const x = bondsAll()[Number(row.data('i'))];
+        if (!x || row.find('.rpg-bond-input').length) return;
+        const inp = $(`<input type="text" class="text_pole rpg-bond-input" maxlength="120">`).val(x.state);
+        row.find('.rpg-bond-state').replaceWith(inp);
+        inp.trigger('focus');
+        let done = false;
+        const commit = keep => {
+            if (done) return; done = true;
+            const v = String(inp.val() || '').trim();
+            if (keep && v && v !== x.state) { x.state = v.slice(0, 120); x.day = storyDay(); x.at = Date.now(); saveMapState(); }
+            renderWhereView(true);
+        };
+        inp.on('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') commit(true); else if (e.key === 'Escape') { e.preventDefault(); commit(false); } });
+        inp.on('blur', () => commit(true));
+    });
+    const addBond = () => {
+        const a = String(view.find('.rpg-bond-a').val() || ''), b = String(view.find('.rpg-bond-b').val() || ''), st = String(view.find('.rpg-bond-new').val() || '');
+        if (setBond(a, b, st)) { saveMapState(); renderWhereView(true); }
+    };
+    view.on('click', '.rpg-bond-go', addBond);
+    view.on('keydown', '.rpg-bond-new', e => { e.stopPropagation(); if (e.key === 'Enter') addBond(); });
+}
+
 function renderWhereView(quiet = false) {
     const panel = $('#rpg-map-info-content');
     if (!panel.length) return;
@@ -7112,7 +7357,7 @@ function renderWhereView(quiet = false) {
         const inj = (ohSettings().inject || ohSettings().injectLetters) ? `<button type="button" class="rpg-where-inj${injOff ? '' : ' on'}" data-name="${escapeHtml(c.name)}" title="${escapeHtml(injOff ? t('where_inj_off') : t('where_inj_on'))}">📜</button>` : '';
         const free = isFree(c.name);
         const freeBtn = `<button type="button" class="rpg-where-free${free ? ' on' : ''}" data-name="${escapeHtml(c.name)}" title="${escapeHtml(free ? t('where_free_on') : t('where_free_off'))}">🚶</button>`;
-        const pin = `<button type="button" class="rpg-where-pin${w.by === 'you' ? ' on' : ''}" data-name="${escapeHtml(c.name)}" title="${escapeHtml(w.by === 'you' ? t('where_pinned') : t('where_unpinned'))}">📌</button>`;
+        const pin = `<button type="button" class="rpg-where-pin${w.by === 'you' ? ' on' : ''}" data-name="${escapeHtml(c.name)}" title="${escapeHtml(w.by === 'you' ? t('where_pinned') : t('where_unpinned'))}" aria-label="${escapeHtml(w.by === 'you' ? t('where_pinned') : t('where_unpinned'))}"><i class="fa-solid fa-thumbtack" aria-hidden="true"></i></button>`;
         const held = (w.kind === 'room' || w.kind === 'away') ? `<button type="button" class="rpg-where-held${w.held ? ' on' : ''}" data-name="${escapeHtml(c.name)}" aria-pressed="${w.held ? 'true' : 'false'}" title="${escapeHtml(w.held ? t('where_held_on') : t('where_held_off'))}">🔒</button>` : '';
         const rtOpen = free && routineOpen.has(nameKey(c.name));
         const rtSum = free ? routineSummary(c.name) : '';
@@ -7144,6 +7389,7 @@ function renderWhereView(quiet = false) {
         <div class="rpg-where-list">${rows || `<div class="rpg-quest-empty">${escapeHtml(t('where_nobody'))}</div>`}</div>
         ${whereHiddenList().length ? `<details class="rpg-where-hidden"><summary>${escapeHtml(t('where_hidden', { n: whereHiddenList().length }))}</summary>${whereHiddenList().map(n => `<button type="button" class="rpg-where-unhide" data-name="${escapeHtml(n)}" title="${escapeHtml(t('where_unhide'))}">↺ ${escapeHtml(n)}</button>`).join('')}</details>` : ''}
         <div class="rpg-where-add"><input type="text" id="rpg-where-new" class="text_pole" maxlength="60" placeholder="${escapeHtml(t('where_add_ph'))}"><button type="button" id="rpg-where-add-btn" title="${escapeHtml(t('where_add'))}">＋</button></div>
+        ${bondsHtml(cast)}
         <button type="button" class="rpg-travel-btn rpg-btn-ai-gen" id="rpg-where-ask"><i class="fa-solid fa-magnifying-glass-location"></i> ${escapeHtml(t('where_ask'))}</button>
         ${heard ? `<div class="rpg-where-h">${escapeHtml(t('oh_history'))}${nForgot ? `<button type="button" id="rpg-heard-purge">🗑 ${escapeHtml(t('oh_purge', { n: nForgot }))}</button>` : ''}</div><div class="rpg-heard-list">${heard}</div>` : ''}
     </div>`);
@@ -7151,6 +7397,7 @@ function renderWhereView(quiet = false) {
     refreshFaces(); updateWhereaboutsInjection();
     const view = $('#rpg-where-view');
     view.on('keydown', 'input, select', e => e.stopPropagation());
+    bindBonds(view);
     view.on('change', '.rpg-where-sel', function () {
         const name = String($(this).data('name'));
         const v = String(this.value);
@@ -7486,6 +7733,7 @@ function onSceneForWhere(ev) {
                turn of the clock; the summary is what it wrote since the last one. */
             newDay = dateMoved || (part === 'morning' && mapState.lastPart !== 'morning');
             mapState.lastPart = part; mapState.lastDay = day;
+            if (newDay) mapState.dayN = storyDay() + 1;    // (1.10.20) a story-day count, for bonds cooling and one guest a day
             moved += applyRoutines(part);
             clockTurned = !first;                               // the first reading only sets the clock
         }
@@ -7502,6 +7750,8 @@ function onSceneForWhere(ev) {
                 const myChat = getContext().chatId;
                 Promise.resolve(done).then(() => { if (ownsChat(myChat)) showDigest(); }).catch(() => { });
             }
+            // (1.10.19) «while you were away» belongs to the morning: by the evening of the same day it is put away
+            else if (!newDay && (part === 'evening' || part === 'night')) hideDigest();
         }
     } catch (e) { console.warn('[RPG Map] scene → who is where', e); }
 }
@@ -7788,12 +8038,15 @@ For each character it names: did they move somewhere (a known room — exact nam
 Only what the text states or makes plain. If nothing changes for someone, leave them out. Never invent.
 Output strictly JSON: {"changes":[{"name":"","room":"","elsewhere":"","doing":"","plan":"","plan_to":"","plan_when":""}]}`;
 
-const CHRONICLE_PROMPT_DEFAULT = `Time has passed in a story. For each character listed, write what they did off-screen since they were last noted — ONE plain sentence, true to who they are, their duties, habits and plans, and to what the story has established. Small, everyday developments; now and then something that matters to them. Do not resolve the main plot, do not kill anyone, do not reveal major secrets, and never contradict the latest messages of the story. Do not bring anyone to the player.
+const CHRONICLE_PROMPT_DEFAULT = `Time has passed in a story. For each character listed, write what they did off-screen since they were last noted — ONE plain sentence, true to who they are, their duties, habits and plans, and to what the story has established. Small, everyday developments; now and then something that matters to them. Do not resolve the main plot, do not kill anyone, do not reveal major secrets, and never contradict the latest messages of the story. {VISITS}
 "lately" is what was already noted for them: write something NEW — another task, another place, another person, another mood. Never the same activity again in other words.
 Also say where they are now and what they are doing — a known room (exact name) or another place. If their routine fixes where they are, keep that place.
 If they spent this time with someone else — another listed character or one of OTHER PEOPLE — name them in "with": the same sentence will be noted for them too, so write it true for both. Only where it fits; most of the time people keep to themselves.
+BONDS says how some of them stand with each other. If this time changed how two of them stand — a quarrel, making up, growing closer, growing apart — write it in "bond": {"with": "", "state": ""}, the state in a few words (e.g. "angry about the window", "made up"). Only real changes; most of the time leave it out.
 {LANG}
-Output strictly JSON: {"chronicle":[{"name":"","text":"","room":"","elsewhere":"","doing":"","with":[]}]}`;
+Output strictly JSON: {"chronicle":[{"name":"","text":"","room":"","elsewhere":"","doing":"","with":[],"visit":false,"visit_why":"","bond":{"with":"","state":""}}]}`;
+const CHRONICLE_NO_VISITS = 'Do not bring anyone to the player.';
+const CHRONICLE_VISITS = 'Now and then — rarely, only when it truly fits who they are and what is going on — one of them may come to see the player: then set "visit": true for them, with the reason in one short line in "visit_why". At most one visitor at a time.';
 
 // may this entry be moved by the world? Not pinned, not with you.
 function worldMayMove(w) { return !!w && w.by !== 'you' && w.kind !== 'you'; }
@@ -7914,7 +8167,7 @@ function addChronicle(name, text, when, at) {
     if (!mapState.chronicle || typeof mapState.chronicle !== 'object') mapState.chronicle = {};
     const key = Object.keys(mapState.chronicle).find(k => samePerson(k, name)) || name;
     const list = mapState.chronicle[key] || (mapState.chronicle[key] = []);
-    const entry = { when: when || '', text: String(text).trim().slice(0, 300) };
+    const entry = { when: when || '', text: String(text).trim().slice(0, 300), day: storyDay() };
     if (at) entry.at = at;                                      // for the morning summary
     if (list.some(x => x.at && x.at === entry.at && x.text === entry.text)) return;
     list.push(entry);
@@ -7925,6 +8178,81 @@ function clockLabel() {
     const now = sceneNow();
     return [now && now.date, mapState.lastPart ? t('part_' + mapState.lastPart) : ''].filter(Boolean).join(' · ');
 }
+/* (1.10.20) BONDS between the people of the house — a quarrel, making up, growing closer — written by the
+   chronicle, kept a few words per pair, cooling after five story days (no longer told to the model, still
+   shown and editable); and GUESTS — now and then one of them comes to you (off unless switched on). */
+const BOND_FRESH_DAYS = 5;
+function storyDay() { return Number(mapState.dayN) || 0; }
+function bondsAll() { if (!Array.isArray(mapState.bonds)) mapState.bonds = []; return mapState.bonds; }
+function bondOf(a, b) { return bondsAll().find(x => (samePerson(x.a, a) && samePerson(x.b, b)) || (samePerson(x.a, b) && samePerson(x.b, a))) || null; }
+function setBond(a, b, state) {
+    a = String(a || '').trim().slice(0, 60); b = String(b || '').trim().slice(0, 60); state = String(state || '').trim().slice(0, 120);
+    if (!a || !b || samePerson(a, b) || !state || isJunkText(state)) return false;
+    const ex = bondOf(a, b);
+    if (ex) { ex.state = state; ex.day = storyDay(); ex.at = Date.now(); }
+    else { bondsAll().push({ a, b, state, day: storyDay(), at: Date.now() }); if (bondsAll().length > 40) bondsAll().splice(0, bondsAll().length - 40); }
+    return true;
+}
+function dropBond(a, b) { const ex = bondOf(a, b); if (ex) mapState.bonds = bondsAll().filter(x => x !== ex); }
+function bondAge(x) { return Math.max(0, storyDay() - (Number(x.day) || 0)); }
+function bondAgeText(x) { const d = bondAge(x); return d === 0 ? 'today' : d === 1 ? '1 day ago' : `${d} days ago`; }
+// the fresh ones among these people, for the model
+function bondsText(names) {
+    const list = bondsAll().filter(x => bondAge(x) <= BOND_FRESH_DAYS && names.some(n => samePerson(n, x.a)) && names.some(n => samePerson(n, x.b)));
+    return list.length ? 'BONDS:\n' + list.map(x => `- ${x.a} ↔ ${x.b}: ${x.state} (${bondAgeText(x)})`).join('\n') : '';
+}
+const VISIT_KEY = 'rpg_map_visit';
+function hideVisit() { const el = document.getElementById('rpg-visit'); if (el) el.remove(); notesTidy(); }
+function showVisit(name, why) {
+    try {
+        hideVisit();
+        const el = document.createElement('div');
+        el.id = 'rpg-visit';
+        el.className = 'rpg-note';
+        el.setAttribute('role', 'status');
+        el.innerHTML = `<button type="button" class="rpg-voices-x" data-v="later" title="${escapeHtml(t('oh_close'))}" aria-label="${escapeHtml(t('oh_close'))}">×</button>
+            <div class="rpg-voices-t"><i class="fa-solid fa-door-open" aria-hidden="true"></i> ${escapeHtml(t('visit_title', { name }))}</div>
+            ${why ? `<div class="rpg-visit-why">${escapeHtml(why)}</div>` : ''}
+            <div class="rpg-visit-acts"><button type="button" class="rpg-visit-btn main" data-v="in">${escapeHtml(t('visit_in'))}</button><button type="button" class="rpg-visit-btn" data-v="later">${escapeHtml(t('visit_later'))}</button></div>`;
+        notesBox().appendChild(el);
+        notesPlace(notesBox());
+        const myChat = getContext().chatId;
+        el.addEventListener('click', e => {
+            const b0 = e.target.closest('[data-v]');
+            if (!b0) return;
+            hideVisit();
+            if (!ownsChat(myChat)) return;
+            const user = getContext().name1 || 'the player';
+            if (b0.dataset.v === 'in') {
+                const cur = whereOf(name);
+                setWhere(name, Object.assign({}, cur, { kind: 'you', by: 'visit' }));
+                // the story model hears it once, with the next reply
+                setExtensionPrompt(VISIT_KEY, `\n[${name} has just come in to see ${user}: ${why || ''}]\n`.replace(': ]', ']'), 1, 0, false, extension_prompt_roles.SYSTEM);
+                mapState.visitPending = true;
+            } else addChronicle(name, t('visit_turned', { name, user }), clockLabel(), Date.now());
+            saveMapState(); refreshWorld();
+        });
+    } catch (e) { console.warn('[RPG Map] guest', e); }
+}
+// a guest, at most one a story day
+function maybeVisit(name, why) {
+    const oh = ohSettings();
+    if (!oh.visits || document.getElementById('rpg-visit')) return false;
+    if (mapState.visitDay === storyDay() && mapState.visitDay !== undefined) return false;
+    mapState.visitDay = storyDay();
+    showVisit(name, String(why || '').trim().slice(0, 200));
+    return true;
+}
+// the chronicle into the Diary's events, when asked for
+function chronicleToDiary(name, text, where, withNames) {
+    try {
+        if (!ohSettings().toDiary) return;
+        const d = window.RPG && window.RPG.diary;
+        if (!d || !d.available || (d.isEnabled && !d.isEnabled()) || typeof d.addEvent !== 'function') return;
+        d.addEvent({ title: String(text).slice(0, 40), what: String(text), who: [name].concat(withNames || []).join(', '), where: where || '', when: clockLabel() });
+    } catch (e) { console.warn('[RPG Map] chronicle → diary', e); }
+}
+
 let chronicleBusy = false;
 async function runChronicle() {
     const oh = ohSettings();
@@ -7950,8 +8278,9 @@ async function runChronicle() {
         const others = cast.filter(c => !who.includes(c) && worldMayMove(whereOf(c.name, cast)));
         const otherLines = others.map(c => `- ${c.name} — ${whereLabel(whereOf(c.name, cast))}`).join('\n');
         const clock = sceneClock() || (clockLabel() ? `NOW: ${clockLabel()}` : '');
-        const sys = (String(oh.chroniclePrompt || '').trim() ? oh.chroniclePrompt : CHRONICLE_PROMPT_DEFAULT).split('{LANG}').join(t('ai_lang_text'));
-        const user = `CHARACTERS:\n${lines}${otherLines ? `\n\nOTHER PEOPLE (not moved; can be met where they are):\n${otherLines}` : ''}\n\nWHO THEY ARE:\n${personas}\n\nKNOWN ROOMS: ${(multiMap() ? '\n' + roomsText(rooms, 2000) : rooms.map(r => r.room).join(', ').slice(0, 2000)) || '(none)'}${clock ? `\n\n${clock}` : ''}\n\nTHE STORY'S LATEST MESSAGES (do not contradict them):\n${tail}`;
+        const sys = (String(oh.chroniclePrompt || '').trim() ? oh.chroniclePrompt : CHRONICLE_PROMPT_DEFAULT).split('{LANG}').join(t('ai_lang_text')).split('{VISITS}').join(oh.visits ? CHRONICLE_VISITS : CHRONICLE_NO_VISITS);
+        const bondsTxt = oh.bonds !== false ? bondsText(who.concat(others).map(c => c.name)) : '';
+        const user = `CHARACTERS:\n${lines}${otherLines ? `\n\nOTHER PEOPLE (not moved; can be met where they are):\n${otherLines}` : ''}${bondsTxt ? `\n\n${bondsTxt}` : ''}\n\nWHO THEY ARE:\n${personas}\n\nKNOWN ROOMS: ${(multiMap() ? '\n' + roomsText(rooms, 2000) : rooms.map(r => r.room).join(', ').slice(0, 2000)) || '(none)'}${clock ? `\n\n${clock}` : ''}\n\nTHE STORY'S LATEST MESSAGES (do not contradict them):\n${tail}`;
         const res = await callAIShaped(sys, user, raw => {
             const arr = Array.isArray(raw) ? raw : (raw && (raw.chronicle || raw.entries));
             return Array.isArray(arr) ? arr : null;
@@ -7960,7 +8289,7 @@ async function runChronicle() {
         const when = clockLabel();
         const at = Date.now();
         const mates = who.concat(others);
-        let n = 0;
+        let n = 0, visitDone = false;
         res.forEach(e => {
             if (!e || typeof e !== 'object') return;
             const c = matchCast(e.name, who);
@@ -7969,8 +8298,10 @@ async function runChronicle() {
             if (!worldMayMove(cur)) return;
             // the same day again in other words: the line is not noted (where they are and what they do still moves)
             const again = typeof e.text === 'string' && chronicleRepeats(c.name, e.text);
+            const withNames = (Array.isArray(e.with) ? e.with : (typeof e.with === 'string' ? e.with.split(/[,;]/) : [])).map(x => { const o = matchCast(String(x || '').trim(), mates); return o ? o.name : ''; }).filter(Boolean);
             if (typeof e.text === 'string' && e.text.trim() && !isJunkText(e.text) && !again) {
                 addChronicle(c.name, e.text, when, at);
+                chronicleToDiary(c.name, e.text.trim(), e.room || e.elsewhere || '', withNames);
                 // spent with someone: the same line is theirs too — scenes and letters with them see it
                 const withList = Array.isArray(e.with) ? e.with : (typeof e.with === 'string' ? e.with.split(/[,;]/) : []);
                 withList.forEach(x => {
@@ -7991,6 +8322,13 @@ async function runChronicle() {
             }
             if (typeof e.doing === 'string' && e.doing.trim() && !isJunkText(e.doing)) next.doing = e.doing.trim().slice(0, 200);
             setWhere(c.name, next);
+            // how two of them stand now
+            if (oh.bonds !== false && e.bond && typeof e.bond === 'object') {
+                const o = matchCast(String(e.bond.with || '').trim(), mates);
+                if (o && !samePerson(o.name, c.name)) setBond(c.name, o.name, e.bond.state);
+            }
+            // a guest
+            if (oh.visits && e.visit === true && !visitDone) visitDone = maybeVisit(c.name, e.visit_why);
             n++;
         });
         if (n) { saveMapState(); refreshWorld(); }
@@ -8338,6 +8676,9 @@ function buildSettingsHtml() {
             <label class="checkbox_label"><input type="checkbox" id="rpg-oh-after"> ${t('oh_after')}</label>
             <label class="checkbox_label"><input type="checkbox" id="rpg-oh-chron"> ${t('oh_chron')}</label>
             <label class="checkbox_label"><input type="checkbox" id="rpg-oh-digest"> ${t('oh_digest')}</label>
+            <label class="checkbox_label"><input type="checkbox" id="rpg-oh-bonds"> ${t('oh_bonds')}</label>
+            <label class="checkbox_label"><input type="checkbox" id="rpg-oh-visits"> ${t('oh_visits')}</label>
+            <label class="checkbox_label"><input type="checkbox" id="rpg-oh-todiary"> ${t('oh_todiary')}</label>
             <label class="checkbox_label"><input type="checkbox" id="rpg-oh-faces"> ${t('oh_faces')}</label>
             <label class="checkbox_label"><input type="checkbox" id="rpg-oh-injwhere"> ${t('oh_injwhere')}</label>
             <div class="rpg-inline rpg-oh-wrow"><label for="rpg-oh-wdepth">${t('oh_depth')}</label><input type="number" id="rpg-oh-wdepth" class="text_pole" min="0" max="50"></div>
@@ -8699,6 +9040,9 @@ function mountSettings() {
     $('#rpg-oh-after').prop('checked', oh.aftermath !== false).on('change', function () { oh.aftermath = this.checked; saveSettings(); });
     $('#rpg-oh-chron').prop('checked', !!oh.chronicle).on('change', function () { oh.chronicle = this.checked; saveSettings(); });
     $('#rpg-oh-digest').prop('checked', oh.digest !== false).on('change', function () { oh.digest = this.checked; saveSettings(); if (!this.checked) hideDigest(); });
+    $('#rpg-oh-bonds').prop('checked', oh.bonds !== false).on('change', function () { oh.bonds = this.checked; saveSettings(); });
+    $('#rpg-oh-visits').prop('checked', !!oh.visits).on('change', function () { oh.visits = this.checked; saveSettings(); if (!this.checked) hideVisit(); });
+    $('#rpg-oh-todiary').prop('checked', !!oh.toDiary).on('change', function () { oh.toDiary = this.checked; saveSettings(); });
     $('#rpg-oh-faces').prop('checked', oh.faces !== false).on('change', function () { oh.faces = this.checked; saveSettings(); refreshFaces(); });
     const ohWShow = () => $('.rpg-oh-wrow').toggle(!!oh.injectWhere);
     $('#rpg-oh-injwhere').prop('checked', !!oh.injectWhere).on('change', function () { oh.injectWhere = this.checked; saveSettings(); ohWShow(); updateWhereaboutsInjection(); });
@@ -9206,6 +9550,7 @@ jQuery(() => {
     renderMapUI();
 
     eventSource.on(event_types.CHAT_CHANGED, () => {
+        try { setExtensionPrompt(VISIT_KEY, '', 1, 0, false, extension_prompt_roles.SYSTEM); hideVisit(); } catch (e) { /* not yet */ }
         // Release the old chat at once: in-flight AI calls must not save into
         // the new chat (loadMapState will claim it again after the switch).
         mapChatId = null;
@@ -9251,6 +9596,7 @@ jQuery(() => {
 
     eventSource.on(event_types.MESSAGE_RECEIVED, async (id) => {
         updateContextInjection();
+        if (mapState && mapState.visitPending) { mapState.visitPending = false; setExtensionPrompt(VISIT_KEY, '', 1, 0, false, extension_prompt_roles.SYSTEM); saveMapState(); }
         try { whereTick(Number(id)); } catch (e) { }
         try { trialTick(Number(id)); } catch (e) { console.warn('[RPG Map] trial tick', e); }
         // a reply written during a trial gets choices too (from the second model), unless they are off
@@ -9506,6 +9852,14 @@ window.addEventListener('rpg:scene-updated', () => { setTimeout(() => { try { sy
 window.RPG = window.RPG || {};
 window.RPG.map = {
     available: true,
+    /* (1.10.20) the newest off-screen line of someone's day, for the Phone: { text, when, today } or null */
+    lifeOf: (name) => {
+        try {
+            if (!settings.enabled || !mapState || !name || !ohSettings().chronicle) return null;
+            const last = chronicleOf(name).slice(-1)[0];
+            return last ? { text: last.text, when: last.when || '', today: (Number(last.day) || 0) === storyDay() } : null;
+        } catch (e) { return null; }
+    },
     /* Who is where, for other extensions (Living Scene reads presence from it).
        { kind: 'you' | 'room' | 'away' | 'unknown', room, location, text, doing } or null
        when the map does not track that name. Any spelling of the name works. */
