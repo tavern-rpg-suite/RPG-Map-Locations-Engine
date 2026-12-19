@@ -1,7 +1,7 @@
 import { getContext } from '../../../extensions.js';
 import { arrayMove, downloadJson, escapeHtml } from './utils.js';
 import { SEASONS, TOD_PARTS, getActiveBlocks, mapState, normalizeSubloc, ownsChat, saveMapState, settings, trialGenre, trialOf, trialsOn } from './state.js';
-import { langObj, t } from './i18n.js';
+import { LOCALES, langObj, t } from './i18n.js';
 import { showRoute } from './api.js';
 import { AMB, AMB_PROFILES, ambUpdateBadge } from './ambience.js';
 import { musRefreshControls } from './music.js';
@@ -482,7 +482,7 @@ export function showUnlockModal(sub, ctx = {}) {
     const reRenderPanel = () => selectSublocation(sub, ctx.blockIndex ?? mapState.activeMapIndex, ctx.locName || "", ctx.blockName || "");
 
     const inventory = getInventoryItems();
-    const keys = inventory.filter(i => itemIsKeyLike(i.name));
+    const keys = inventory.filter(i => i && itemIsKeyLike(i.name));
 
     let keysHtml = "";
     keys.forEach(key => {
@@ -497,7 +497,7 @@ export function showUnlockModal(sub, ctx = {}) {
 
     modal.html(`
         <h3><i class="fa-solid fa-key"></i> ${t('unlock_title')}</h3>
-        <p style="font-size:0.75rem; color:#aaa; margin-bottom:10px;">${t('unlock_attempts', { n: sub.lockAttempts })}</p>
+        <p style="font-size:0.75rem; color:#6b5d47; margin-bottom:10px;">${t('unlock_attempts', { n: sub.lockAttempts })}</p>
         ${keysHtml}
         <div class="rpg-unlock-option" id="rpg-scan-char-unlock">${t('unlock_ask_char')}</div>
         <div class="rpg-unlock-option" id="rpg-lockpick-rng" style="${sub.lockAttempts >= 2 ? 'opacity:0.3; cursor:not-allowed;' : ''}">${t('unlock_force')}</div>
@@ -505,7 +505,7 @@ export function showUnlockModal(sub, ctx = {}) {
     `);
 
     modal.fadeIn();
-    $('#rpg-unlock-close').on('click', () => modal.fadeOut());
+    $('#rpg-unlock-close').off('click').on('click', () => modal.fadeOut());
 
     if (sub.lockAttempts < 2) {
         $('#rpg-lockpick-rng').off('click').on('click', () => {
@@ -523,8 +523,8 @@ export function showUnlockModal(sub, ctx = {}) {
     }
 
     $('.rpg-use-key').off('click').on('click', function () {
-        const keyId = $(this).data('id');
-        const key = inventory.find(i => i.id === keyId);
+        const keyId = $(this).attr('data-id');
+        const key = inventory.find(i => i && String(i.id) === String(keyId));
         if (!key) return;
 
         if (itemIsPickLike(key.name)) {
@@ -533,7 +533,7 @@ export function showUnlockModal(sub, ctx = {}) {
         }
 
         // Remove the item (key or lockpick) from inventory
-        removeInventoryItem(keyId);
+        removeInventoryItem(key.id);
 
         const roll = Math.random() * 100;
         if (roll <= keyChance(key)) {
@@ -549,7 +549,7 @@ export function showUnlockModal(sub, ctx = {}) {
     $('#rpg-scan-char-unlock').off('click').on('click', () => {
         const context = getContext();
         const lastMsgs = context.chat.slice(-5).filter(m => !m.is_user);
-        const kws = langObj().scan_keywords || I18N.en.scan_keywords;
+        const kws = langObj().scan_keywords || LOCALES.en.scan_keywords;
         let found = false;
         lastMsgs.forEach(m => {
             const low = (m.mes || '').toLowerCase();

@@ -1,6 +1,6 @@
 import { getContext } from '../../../extensions.js';
 import { extension_prompt_roles, setExtensionPrompt } from '../../../../script.js';
-import { AFTER_PROMPT_DEFAULT, CHRONICLE_NO_VISITS, CHRONICLE_PROMPT_DEFAULT, ROUTINE_PROMPT_DEFAULT } from './prompts.js';
+import { AFTER_PROMPT_DEFAULT, CHRONICLE_NO_VISITS, CHRONICLE_PROMPT_DEFAULT, CHRONICLE_VISITS, ROUTINE_PROMPT_DEFAULT } from './prompts.js';
 import { escapeHtml, isJunkText, syncStems } from './utils.js';
 import { BOND_FRESH_DAYS, DAY_PARTS, WHEREABOUTS_KEY, activeMapId, allRooms, bondAge, bondOf, bondsAll, bondsText, chronicleOf, getActiveBlocks, isFree, mapNameOf, mapState, multiMap, nameKey, ohSettings, overhearMode, ownsChat, partOfDay, personBase, playerRef, refMap, roomByName, roomsText, routineCovers, routineMapFor, routineOf, routineState, samePerson, sameRoom, saveMapState, saveSettings, sceneClock, sceneNow, setWhere, settings, slotFor, storyDay, weekendOf, whereCast, whereLabel, whereOf, whereState, whoIsIn } from './state.js';
 import { t } from './i18n.js';

@@ -3,7 +3,7 @@ import { extension_prompt_roles, saveChatDebounced, saveSettingsDebounced, setEx
 import { CHOICES_PROMPT_DEFAULT } from './prompts.js';
 import { escapeHtml, isJunkText, mesHash } from './utils.js';
 import { PROMPT_KEY, SOLO_KEY, activeMapId, activeTrial, defaultSettings, getActiveBlocks, hooks, isGroupChat, mapState, ohSettings, ownsChat, playerRef, roomRef, saveMapState, settings, trialStepNow, whereOf, whoIsIn } from './state.js';
-import { langObj, t } from './i18n.js';
+import { LOCALES, langObj, t } from './i18n.js';
 import { callAI, callAIShaped, primaryCharName } from './api.js';
 import { sceneEnter } from './backdrop.js';
 import { updateOverheardInjection, whereOnTravel, whereRejoin } from './overhear.js';
@@ -33,7 +33,7 @@ export function removeInventoryItem(keyId) {
     const context = getContext();
     const rpgEngineState = extension_settings['tavern_rpg_engine']?.chatStates?.[context.chatId];
     if (rpgEngineState && rpgEngineState.inventory) {
-        rpgEngineState.inventory = rpgEngineState.inventory.filter(i => i.id !== keyId);
+        rpgEngineState.inventory = rpgEngineState.inventory.filter(i => i && String(i.id) !== String(keyId));
         if (typeof saveSettingsDebounced === 'function') saveSettingsDebounced();
     }
 }
@@ -44,7 +44,7 @@ export function removeInventoryItem(keyId) {
 
 export function itemIsKeyLike(name) {
     const n = String(name || '').toLowerCase();
-    const words = new Set([...(langObj().key_words || []), ...I18N.en.key_words, ...I18N.ru.key_words]);
+    const words = new Set([...(langObj().key_words || []), ...(LOCALES.en.key_words || []), ...(LOCALES.ru.key_words || [])]);
     const tokens = n.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
     for (const w of words) {
         const stem = String(w).toLowerCase();
@@ -301,8 +301,8 @@ export function showEncounterModal(sub, enc, arrival = '') {
 
     $('.rpg-enc-item').off('click').on('click', function () {
         if (done) return;
-        removeInventoryItem($(this).data('id'));
-        finish('item', $(this).data('name'));
+        removeInventoryItem($(this).attr('data-id'));
+        finish('item', $(this).attr('data-name'));
     });
 
     $('#rpg-enc-skip').off('click').on('click', () => { clearEncounterTimers(); holdSendForEncounter(false); modal.fadeOut(); });
