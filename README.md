@@ -6,7 +6,7 @@
 
 An extension for SillyTavern that adds interactive, AI-generated maps (**regions ➡️ locations ➡️ rooms**) to your roleplay. Travel together with companions or explore solo, unlock doors using items from your inventory, generate room illustrations, and trigger custom room encounters.
 
-**Version 1.10.7**
+**Version 1.10.20**
 
 ---
 ## ✨ Features
@@ -24,7 +24,11 @@ An extension for SillyTavern that adds interactive, AI-generated maps (**regions
 * 🎼 **Procedural Sound & Music** — Generate lightweight room ambience and scene music directly in the browser. No audio files, downloads, or external audio services required.
 * 👥 **Who Is Where** — Keep track of where every character is: set it by hand, let the map move companions as you travel, ask a second model — or let characters live their own lives and go about their day.
 * 👂 **Overhearing** — Listen at the door of someone in the same building, or receive a dispatch letter about someone far away. You can correct a letter right on the paper.
-* 🌐 **Bilingual Interface** — Switch between English and Russian with a single click.
+* ⚔️ **Room Trials** — Turn any room into a multi-step adventure with themed genres, a floating objective card, and wax-sealed reward dispatches.
+* 🌤️ **Times of Day, Seasons & Style Presets** — Adapt a room's art to the time of day and season, pick art presets per chat, and choose the literary voice of room descriptions.
+* ⭐ **Music Library** — Save favourite procedural themes, name them, and pin a signature track to any room.
+* 🌅 **Morning Digest & Bonds** — Catch up on overnight household events in a morning note and watch relationships between characters evolve over time.
+* 🌐 **Bilingual Interface & Translations** — Switch between English and Russian with a single click, or add your own locale file in minutes.
 * ✏️ **Visual Editor** — Add, remove, rename, or drag-and-drop rooms and regions to customize your map.
 
 ---
@@ -82,6 +86,14 @@ You can generate custom illustrations for any room:
 3. The generated image is saved locally in your browser's IndexedDB to prevent save-file bloat.
 4. Alternatively, use the **Pick image from file** button to set a custom offline image.
 
+### 🌤️ Times of Day, Seasons & Styles
+
+* **Times of Day & Seasons:** Create lighting and seasonal variants from a room's existing illustration (such as morning, day, evening, night, and seasonal shifts) and optionally let them follow the story's clock and calendar.
+* **Art Style Presets:** Switch between curated art presets or save your own custom look for any chat or room.
+* **Room Description Styles:** Choose the literary tone used when generating or refreshing room descriptions.
+
+<img alt="Room details, atmosphere controls, and trial setup" src="screenshots/room-atmosphere.png" />
+
 ---
 
 ## 🎼 Sound & Music
@@ -102,6 +114,9 @@ Press **🎼 Compose** and the AI can create musical parameters based on the cur
 
 **⚡ Lightweight & Local**  
 Everything is synthesized directly in the browser. **No audio files, downloads, streaming, licenses, or external audio services.** Manual choices always take priority over automatic generation.
+
+**⭐ Music Library**  
+Save any procedural piece you love, give it your own title, and pin it directly to a room so stepping back inside brings back its signature theme.
 
 ---
 
@@ -148,9 +163,13 @@ Enable the extra options if you want a more active world:
 - **Consequences** — tracks changes and plans that happen after overheard conversations or letters.
 - **Portraits on the map** — shows who is in each room.
 - **Voices from a room nearby** — alerts you when multiple characters gather in another room and lets you listen in.
+- **Morning digest** — greets you with a quiet note covering notable off-screen happenings since your last check-in.
+- **Bonds between characters** — follows shifting relationships across the cast so characters carry shared history from scene to scene.
 - **Who is where summary in the main prompt** — helps your story model keep track of character locations.
 
 Characters marked **with you** or assigned a pinned location won't be moved by background updates.
+
+<img alt="Who Is Where with routines and bonds" src="screenshots/who-bonds.png" />
 
 ---
 
@@ -208,12 +227,37 @@ Under **Who is where · overhearing**, you can configure:
 Most options are off by default, so you can start simple and enable only the features you want.
 
 ---
+## ⚔️ Room Trials
+
+Turn key rooms into staged, story-driven encounters directly on the map:
+
+* **Themed Genres & Difficulty:** Configure a room as a dangerous delve, detective investigation, slice-of-life predicament, party raid, sparring session, or an ascending Endless Tower — each with adjustable challenge tiers.
+* **Live Objective Card:** Once triggered, a floating paper card tracks the current step, story hints, enemy & companion status, and lets you advance, step back, pause/retreat, or end the trial at any time.
+* **Wax-Sealed Reward Dispatch:** Finishing a trial opens a keepsake dispatch where you choose which earned items, keys, gold, experience, or secrets to claim into your inventory, vitals, or companion diary.
+
+<p>
+<img width="320" alt="Active Trial Card" src="screenshots/trials-card.png" />
+<img width="420" alt="Trial Reward Dispatch" src="screenshots/trials-dispatch.png" />
+</p>
+
+---
 ## 💾 Saving & Backups
 
 Your map state is saved directly inside your chat file. You can export your data in two formats:
 
 * **Export tabs (JSON):** Saves only the layout structure and web image links. This results in a very small file size, ideal for local backups.
 * **Export tabs + images (Full):** Embeds all local room images directly into the file. This creates a larger file, but makes your maps completely portable to other devices.
+
+---
+## 🤝 Suite Integration & Local Models
+
+* **Standalone or Connected:** Works completely on its own, and connects cleanly with companion extensions in the **Tavern RPG Suite** (such as *RPG Scene Card* for room/clock sync, *Tavern RPG Engine* for keys & loot, *RPG Vitals* for party combat & rewards, *RPG Diary* for NPCs & discoveries, and *RPG Living Scene* for shared character presence).
+* **Flexible Endpoints & Local Backends:** Supports both cloud endpoints and local OpenAI-compatible servers (no API key needed for local endpoints), and can fall back to shared credentials configured elsewhere in the suite.
+
+---
+## 🌍 Adding a Translation
+
+UI strings are cleanly separated into standalone locale files (`locales/en.js` and `locales/ru.js`), registered in `i18n.js`. To add a new language, copy one of the locale files, translate the strings, and register it in `LANGUAGES` in `i18n.js`.
 
 ---
 ## ✨ Screenshots
