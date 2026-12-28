@@ -1,19 +1,20 @@
-import { AFTER_PROMPT_DEFAULT, BRIEF_PROMPT_DEFAULT, CHOICES_PROMPT_DEFAULT, CHRONICLE_PROMPT_DEFAULT, MUS_DEFAULT_PROMPT, ROOM_DESC_PROMPT_DEFAULT, ROUTINE_PROMPT_DEFAULT, SEASON_PROMPT_DEFAULT, TOD_PROMPT_DEFAULT, TRIAL_BUILD_DEFAULT, TRIAL_JUDGE_DEFAULT, WHERE_PROMPT_DEFAULT } from './prompts.js';
-import { escapeHtml } from './utils.js';
-import { activeTrial, defaultSettings, loadMapState, mapState, ohSettings, saveSettings, settings } from './state.js';
-import { LANGUAGES, t } from './i18n.js';
-import { showRoute } from './api.js';
-import { ambPlayFor, ambSetVolumes, ambStop, ambUpdateBadge } from './ambience.js';
-import { MUS, ambAskBrief, ambSetProfile, ambToggleFromBadge, musAskBrief, musCompose, musDeleteCurrent, musReroll, musSaveCurrent, musSetMood, musStart, musStop, musUpdateBadge, musUsePiece } from './music.js';
-import { bindStyleUI, hubImg, seasonMode, styleSettingsHtml } from './images.js';
-import { BG, applyRoomBackground, clearOverlayBg, sceneSettings, syncBgLife } from './backdrop.js';
-import { OH_PRESETS, ohPrompt, setWhereSince, updateOverheardInjection } from './overhear.js';
-import { hideDigest, hideVisit, hideVoices, refreshFaces, renderWhereView, updateWhereaboutsInjection } from './world.js';
-import { ROOM_DESC_STYLES, chooseDescStyle, descStyleId, descStyleOptions, generateMapFromLore } from './map-gen.js';
-import { EXPLORE_RULE_DEFAULT, decorateAllChoices, updateContextInjection, updateSoloBar } from './travel.js';
-import { TRIAL_PICK_DEFAULT, TRIAL_RULE_DEFAULT, pickTrialRooms, renderTrialCard, renderTrialList, trialHold, updateTrialInjection } from './trials.js';
-import { hideSceneSync } from './scene-sync.js';
+import { AFTER_PROMPT_DEFAULT, BRIEF_PROMPT_DEFAULT, CHOICES_PROMPT_DEFAULT, CHRONICLE_PROMPT_DEFAULT, MUS_DEFAULT_PROMPT, ROOM_DESC_PROMPT_DEFAULT, ROUTINE_PROMPT_DEFAULT, SEASON_PROMPT_DEFAULT, TOD_PROMPT_DEFAULT, TRIAL_BUILD_DEFAULT, TRIAL_JUDGE_DEFAULT, WHERE_PROMPT_DEFAULT } from '../core/prompts.js';
+import { escapeHtml } from '../core/utils.js';
+import { activeTrial, defaultSettings, loadMapState, mapState, ohSettings, saveSettings, settings } from '../core/state.js';
+import { LANGUAGES, t } from '../locales/i18n.js';
+import { showRoute } from '../core/api.js';
+import { ambPlayFor, ambSetVolumes, ambStop, ambUpdateBadge } from '../features/ambience.js';
+import { MUS, ambAskBrief, ambSetProfile, ambToggleFromBadge, musAskBrief, musCompose, musDeleteCurrent, musReroll, musSaveCurrent, musSetMood, musStart, musStop, musUpdateBadge, musUsePiece } from '../features/music.js';
+import { bindStyleUI, hubImg, seasonMode, styleSettingsHtml } from '../features/images.js';
+import { BG, applyRoomBackground, clearOverlayBg, sceneSettings, syncBgLife } from '../features/backdrop.js';
+import { OH_PRESETS, ohPrompt, setWhereSince, updateOverheardInjection } from '../features/overhear.js';
+import { hideDigest, hideVisit, hideVoices, refreshFaces, renderWhereView, updateWhereaboutsInjection } from '../features/world.js';
+import { ROOM_DESC_STYLES, chooseDescStyle, descStyleId, descStyleOptions, generateMapFromLore } from '../features/map-gen.js';
+import { EXPLORE_RULE_DEFAULT, decorateAllChoices, updateContextInjection, updateSoloBar } from '../features/travel.js';
+import { TRIAL_PICK_DEFAULT, TRIAL_RULE_DEFAULT, pickTrialRooms, renderTrialCard, renderTrialList, trialHold, updateTrialInjection } from '../features/trials.js';
+import { hideSceneSync } from '../features/scene-sync.js';
 import { exportMap, exportMapFull, importMap, renderMapTree, renderMapUI } from './map-ui.js';
+import { closeOpenPick, enhanceSelects, syncPick } from './picks.js';
 
 export function buildSettingsHtml() {
     const sub = (title, body, extra = '') => `
@@ -278,6 +279,8 @@ export function buildSettingsHtml() {
             <label class="checkbox_label"><input type="checkbox" id="rpg-oh-digest"> ${t('oh_digest')}</label>
             <label class="checkbox_label"><input type="checkbox" id="rpg-oh-bonds"> ${t('oh_bonds')}</label>
             <label class="checkbox_label"><input type="checkbox" id="rpg-oh-visits"> ${t('oh_visits')}</label>
+            <label class="checkbox_label"><input type="checkbox" id="rpg-oh-guestsleave"> ${t('oh_guestsleave')}</label>
+            <label class="checkbox_label"><input type="checkbox" id="rpg-oh-memoir"> ${t('oh_memoir')}</label>
             <label class="checkbox_label"><input type="checkbox" id="rpg-oh-todiary"> ${t('oh_todiary')}</label>
             <label class="checkbox_label"><input type="checkbox" id="rpg-oh-faces"> ${t('oh_faces')}</label>
             <label class="checkbox_label"><input type="checkbox" id="rpg-oh-injwhere"> ${t('oh_injwhere')}</label>
@@ -377,9 +380,19 @@ export function frameSettings(root) {
 
 
 export function mountSettings() {
-    $('.rpg-map-settings').remove();
-    $('#extensions_settings').append(buildSettingsHtml());
-    frameSettings(document.querySelector('.rpg-map-settings'));
+    closeOpenPick();
+    const existing = document.querySelector('.rpg-map-settings');
+    const wasOpen = !!(existing && $('#rpg-map-drawer-content').is(':visible'));
+    const wrapper = document.createElement('div');
+    wrapper.innerHTML = buildSettingsHtml().trim();
+    const nextRoot = wrapper.firstElementChild;
+    if (existing) existing.replaceWith(nextRoot);
+    else $('#extensions_settings').append(nextRoot);
+    frameSettings(nextRoot);
+    if (wasOpen) {
+        $('#rpg-map-drawer-content').show();
+        $(nextRoot).find('.rpg-map-toggle .inline-drawer-icon').removeClass('down').addClass('up');
+    }
 
     $('.rpg-map-settings .rpg-map-toggle').on('click', function () {
         $('#rpg-map-drawer-content').slideToggle();
@@ -402,6 +415,9 @@ export function mountSettings() {
     });
     $('#rpg-amb-vol').val(ambS().volume ?? 40).on('input', function () {
         ambS().volume = Math.max(0, Math.min(100, parseInt(this.value, 10) || 0)); $('#rpg-amb-vol-val').text(ambS().volume + '%');
+        ambSetVolumes();
+    }).on('change', function () {
+        ambS().volume = Math.max(0, Math.min(100, parseInt(this.value, 10) || 0)); $('#rpg-amb-vol-val').text(ambS().volume + '%');
         saveSettings(); ambSetVolumes();
     });
     $('#rpg-amb-vol-val').text((ambS().volume ?? 40) + '%');
@@ -421,6 +437,10 @@ export function mountSettings() {
         musUpdateBadge();
     });
     $('#rpg-amb-musvol').val(ambS().musicVol ?? 55).on('input', function () {
+        ambS().musicVol = Math.max(0, Math.min(100, parseInt(this.value, 10) || 0));
+        $('#rpg-amb-musvol-val').text(ambS().musicVol + '%');
+        if (MUS.gain && MUS.ctx) MUS.gain.gain.setTargetAtTime(ambS().musicVol / 100, MUS.ctx.currentTime, 0.3);
+    }).on('change', function () {
         ambS().musicVol = Math.max(0, Math.min(100, parseInt(this.value, 10) || 0));
         $('#rpg-amb-musvol-val').text(ambS().musicVol + '%');
         saveSettings();
@@ -529,7 +549,7 @@ export function mountSettings() {
     // the field shows the style's text; left as one of the styles it stays empty (the style decides), edited it becomes your own
     $('#rpg-map-desc-prompt').val(settings.descPrompt || ROOM_DESC_STYLES[descStyleId()] || ROOM_DESC_PROMPT_DEFAULT).on('change', function () { const v = String(this.value || '').slice(0, 6000); settings.descPrompt = Object.values(ROOM_DESC_STYLES).some(x => x.trim() === v.trim()) ? '' : v; saveSettings(); renderMapTree(); });
     $('#rpg-map-desc-reset').on('click', () => { settings.descPrompt = ''; $('#rpg-map-desc-prompt').val(ROOM_DESC_STYLES[descStyleId()] || ROOM_DESC_PROMPT_DEFAULT); saveSettings(); renderMapTree(); });
-    $('#rpg-map-dstyle-set').html(descStyleOptions(descStyleId())).on('change', function () { chooseDescStyle(this.value); });
+    $('#rpg-map-dstyle-set').html(descStyleOptions(descStyleId())).on('change', function () { chooseDescStyle(this.value); syncPick(this); });
     $('#rpg-map-autobuild').prop('checked', !!settings.autoBuild).on('change', function () { settings.autoBuild = this.checked; saveSettings(); });
     $('#rpg-ex-rule').val(ex.rule || EXPLORE_RULE_DEFAULT).on('change', function () { ex.rule = this.value === EXPLORE_RULE_DEFAULT ? '' : this.value; saveSettings(); updateContextInjection(); });
     $('#rpg-ex-rule-reset').on('click', () => { ex.rule = ''; $('#rpg-ex-rule').val(EXPLORE_RULE_DEFAULT); saveSettings(); updateContextInjection(); });
@@ -590,7 +610,7 @@ export function mountSettings() {
     $('#rpg-img-url').val(img.apiUrl).on('change', function () { img.apiUrl = $(this).val(); saveSettings(); });
     $('#rpg-img-key').val(img.apiKey).on('change', function () { img.apiKey = $(this).val(); saveSettings(); });
     $('#rpg-img-model').val(img.model).on('change', function () { img.model = $(this).val(); saveSettings(); });
-    const syncSizePreset = () => { const known = ['1024x576', '1280x720', '1700x900', '1920x1080']; $('#rpg-img-size-preset').val(known.includes(img.size) ? img.size : ''); };
+    const syncSizePreset = () => { const known = ['1024x576', '1280x720', '1700x900', '1920x1080']; $('#rpg-img-size-preset').val(known.includes(img.size) ? img.size : ''); syncPick(document.getElementById('rpg-img-size-preset')); };
     $('#rpg-img-size').val(img.size).on('change', function () { img.size = $(this).val(); saveSettings(); syncSizePreset(); });
     $('#rpg-img-size-preset').on('change', function () { const v = $(this).val(); if (v) { img.size = v; $('#rpg-img-size').val(v); saveSettings(); } });
     syncSizePreset();
@@ -644,6 +664,8 @@ export function mountSettings() {
     $('#rpg-oh-digest').prop('checked', oh.digest !== false).on('change', function () { oh.digest = this.checked; saveSettings(); if (!this.checked) hideDigest(); });
     $('#rpg-oh-bonds').prop('checked', oh.bonds !== false).on('change', function () { oh.bonds = this.checked; saveSettings(); });
     $('#rpg-oh-visits').prop('checked', !!oh.visits).on('change', function () { oh.visits = this.checked; saveSettings(); if (!this.checked) hideVisit(); });
+    $('#rpg-oh-guestsleave').prop('checked', oh.guestsLeave !== false).on('change', function () { oh.guestsLeave = this.checked; saveSettings(); });
+    $('#rpg-oh-memoir').prop('checked', oh.memoir !== false).on('change', function () { oh.memoir = this.checked; saveSettings(); updateWhereaboutsInjection(); });
     $('#rpg-oh-todiary').prop('checked', !!oh.toDiary).on('change', function () { oh.toDiary = this.checked; saveSettings(); });
     $('#rpg-oh-faces').prop('checked', oh.faces !== false).on('change', function () { oh.faces = this.checked; saveSettings(); refreshFaces(); });
     const ohWShow = () => $('.rpg-oh-wrow').toggle(!!oh.injectWhere);
@@ -679,7 +701,7 @@ export function mountSettings() {
     // and editing either field makes it your own ("custom")
     $('#rpg-oh-wp').val(oh.wherePrompt || WHERE_PROMPT_DEFAULT).on('change', function () { oh.wherePrompt = this.value === WHERE_PROMPT_DEFAULT ? '' : this.value; saveSettings(); })
         .on('keydown', e => e.stopPropagation());
-    const ohShowPrompts = () => { $('#rpg-oh-dp').val(ohPrompt('door')); $('#rpg-oh-lp').val(ohPrompt('letter')); $('#rpg-oh-preset').val(oh.preset); };
+    const ohShowPrompts = () => { $('#rpg-oh-dp').val(ohPrompt('door')); $('#rpg-oh-lp').val(ohPrompt('letter')); $('#rpg-oh-preset').val(oh.preset); syncPick(document.getElementById('rpg-oh-preset')); };
     ohShowPrompts();
     $('#rpg-oh-preset').on('change', function () {
         oh.preset = ['main', 'own', 'custom'].includes(this.value) ? this.value : 'own';
@@ -700,7 +722,7 @@ export function mountSettings() {
                 oh.preset = 'custom';
             }
             oh.presetChosen = true;
-            oh[key] = this.value; saveSettings(); $('#rpg-oh-preset').val('custom');
+            oh[key] = this.value; saveSettings(); $('#rpg-oh-preset').val('custom'); syncPick(document.getElementById('rpg-oh-preset'));
         }).on('keydown', e => e.stopPropagation());
     }
     $('.rpg-oh-reset').on('click', function () {
@@ -732,6 +754,8 @@ export function mountSettings() {
     $('#rpg-map-export-btn').on('click', exportMap);
     $('#rpg-map-export-full-btn').on('click', exportMapFull);
     $('#rpg-map-import-btn').on('click', importMap);
+
+    enhanceSelects(nextRoot);
 }
 
 // === DRAG & DROP REORDER (edit mode only, same level + same parent) ===

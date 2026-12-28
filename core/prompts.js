@@ -210,3 +210,7 @@ Step: {KIND} — goal: {GOAL}.{FOES}
 Answer "done" only if the text clearly shows the goal reached (the foes beaten, fled or yielded; the obstacle passed; the riddle solved; the person won over). Talking about it, trying, or nearly making it is not done. If the party clearly gave up and left the room, answer "left".
 {PARTY}
 Output strictly JSON: {"status":"going|done|left","why":"a few words","party":[{"name":"","change":0}]}`;
+
+export const MEMOIR_PROMPT = `Below are older notes about what some characters in a story did, and what is already remembered about each. For each character, merge both into a memory of 2-4 short sentences: what mattered, what changed, who they spent time with, anything left unfinished. Keep names and concrete facts, drop routine repetition. Use only what is written; invent nothing.
+{LANG}
+Output strictly JSON: {"memories":[{"name":"","memory":""}]}`;

@@ -1,17 +1,17 @@
-import { getContext } from '../../../extensions.js';
-import { arrayMove, downloadJson, escapeHtml } from './utils.js';
-import { SEASONS, TOD_PARTS, getActiveBlocks, mapState, normalizeSubloc, ownsChat, saveMapState, settings, trialGenre, trialOf, trialsOn } from './state.js';
-import { LOCALES, langObj, t } from './i18n.js';
-import { showRoute } from './api.js';
-import { AMB, AMB_PROFILES, ambUpdateBadge } from './ambience.js';
-import { musRefreshControls } from './music.js';
-import { applyRoomImageSrc, buildImageControls, chooseRoomImageFile, chooseVariantFile, dropSeasonImages, dropTimeImages, generateRoomImage, idbGet, idbSet, loadTileThumbs, makeSeasonImages, makeSeasonTimes, makeTimeImages, openTileMenu, remakeBaseImage, removeRoomImage, roomBasePart } from './images.js';
-import { applyRoomBackground, bgThumbUrl } from './backdrop.js';
-import { overhearName } from './overhear.js';
-import { refreshFaces, renderWhereView, roomPeopleHtml } from './world.js';
-import { descStyleId, descStyleOptions, generateBlockStructureWithAI, generateRoomDescription } from './map-gen.js';
-import { endSoloAdventure, getInventoryItems, itemIsKeyLike, itemIsPickLike, keyChance, removeInventoryItem, setCurrentHere, startTravel, updateContextInjection, updateSoloBar } from './travel.js';
-import { bindTrialRoom, trialGenreLabel, trialRoomHtml } from './trials.js';
+import { getContext } from '../../../../extensions.js';
+import { arrayMove, downloadJson, escapeHtml } from '../core/utils.js';
+import { SEASONS, TOD_PARTS, getActiveBlocks, mapState, normalizeSubloc, ownsChat, saveMapState, settings, trialGenre, trialOf, trialsOn } from '../core/state.js';
+import { LOCALES, langObj, t } from '../locales/i18n.js';
+import { showRoute } from '../core/api.js';
+import { AMB, AMB_PROFILES, ambUpdateBadge } from '../features/ambience.js';
+import { musRefreshControls } from '../features/music.js';
+import { applyRoomImageSrc, buildImageControls, chooseRoomImageFile, chooseVariantFile, dropSeasonImages, dropTimeImages, generateRoomImage, idbGet, idbSet, loadTileThumbs, makeSeasonImages, makeSeasonTimes, makeTimeImages, openTileMenu, remakeBaseImage, removeRoomImage, roomBasePart } from '../features/images.js';
+import { applyRoomBackground, bgThumbUrl } from '../features/backdrop.js';
+import { overhearName } from '../features/overhear.js';
+import { refreshFaces, renderWhereView, roomPeopleHtml } from '../features/world.js';
+import { descStyleId, descStyleOptions, generateBlockStructureWithAI, generateRoomDescription } from '../features/map-gen.js';
+import { endSoloAdventure, getInventoryItems, itemIsKeyLike, itemIsPickLike, keyChance, removeInventoryItem, setCurrentHere, startTravel, updateContextInjection, updateSoloBar } from '../features/travel.js';
+import { bindTrialRoom, trialGenreLabel, trialRoomHtml } from '../features/trials.js';
 
 export function renderMapTree() {
     // The header is rebuilt with the tree, so the music controls have to be put back
@@ -617,13 +617,30 @@ export function importMap() {
                     const importedMaps = JSON.parse(event.target.result);
                     if (!Array.isArray(importedMaps)) { toastr.error(t('toast_import_bad')); return; }
 
+                    const SAFE_IMG_RE = /^(?:data:image\/(?:png|jpeg|jpg|webp|gif|avif)(?:;|,)|https?:\/\/|idb:)/i;
+                    const SAFE_VAR_RE = /^(?:data:image\/(?:png|jpeg|jpg|webp|gif|avif)(?:;|,)|https?:\/\/)/i;
+                    const stripProto = (obj) => {
+                        if (!obj || typeof obj !== 'object') return;
+                        if (Array.isArray(obj)) { obj.forEach(stripProto); return; }
+                        for (const k of ['__proto__', 'constructor', 'prototype']) {
+                            if (Object.prototype.hasOwnProperty.call(obj, k)) delete obj[k];
+                        }
+                        for (const k of Object.keys(obj)) stripProto(obj[k]);
+                    };
+                    stripProto(importedMaps);
+
                     // If a file carries inlined images (data URLs), move them back
                     // into IndexedDB so the running map state stays lightweight.
                     for (const map of importedMaps) {
-                        for (const b of (map.blocks || [])) {
-                            for (const l of (b.locations || [])) {
-                                for (const s of (l.sublocs || [])) {
-                                    if (s.image && !/^(data:image\/|https?:\/\/|idb:)/i.test(String(s.image))) { delete s.image; delete s.imageKey; }
+                        if (!map || typeof map !== 'object') continue;
+                        for (const b of (Array.isArray(map.blocks) ? map.blocks : [])) {
+                            if (!b || typeof b !== 'object') continue;
+                            for (const l of (Array.isArray(b.locations) ? b.locations : [])) {
+                                if (!l || typeof l !== 'object') continue;
+                                for (const s of (Array.isArray(l.sublocs) ? l.sublocs : [])) {
+                                    if (!s || typeof s !== 'object') continue;
+                                    normalizeSubloc(s);
+                                    if (s.image && !SAFE_IMG_RE.test(String(s.image))) { delete s.image; delete s.imageKey; }
                                     if (s.image && String(s.image).startsWith('data:')) {
                                         const key = 'img_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
                                         await idbSet(key, s.image);
@@ -634,7 +651,7 @@ export function importMap() {
                                         if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return false;
                                         for (const k of Object.keys(obj)) {
                                             const r = obj[k];
-                                            if (!allowed.includes(k) || typeof r !== 'string' || !/^(data:image\/|https?:\/\/)/i.test(r)) { delete obj[k]; continue; }
+                                            if (!allowed.includes(k) || typeof r !== 'string' || !SAFE_VAR_RE.test(r)) { delete obj[k]; continue; }
                                             if (r.startsWith('data:')) { const key = 'tod_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8); await idbSet(key, r); obj[k] = 'idb:' + key; }
                                         }
                                         return true;
@@ -643,7 +660,7 @@ export function importMap() {
                                     if (s.seasonTimes && typeof s.seasonTimes === 'object' && !Array.isArray(s.seasonTimes)) { for (const k of Object.keys(s.seasonTimes)) { if (!SEASONS.includes(k) || !(await toIdb(s.seasonTimes[k], TOD_PARTS))) delete s.seasonTimes[k]; } } else delete s.seasonTimes;
                                     if (s.timeImages && typeof s.timeImages === 'object') for (const p of Object.keys(s.timeImages)) {
                                         const r = s.timeImages[p];
-                                        if (!TOD_PARTS.includes(p) || typeof r !== 'string' || !/^(data:image\/|https?:\/\/)/i.test(r)) { delete s.timeImages[p]; continue; }
+                                        if (!TOD_PARTS.includes(p) || typeof r !== 'string' || !SAFE_VAR_RE.test(r)) { delete s.timeImages[p]; continue; }
                                         if (r.startsWith('data:')) { const key = 'tod_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8); await idbSet(key, r); s.timeImages[p] = 'idb:' + key; }
                                     }
                                 }

@@ -1,6 +1,6 @@
-import { wordHit } from './utils.js';
-import { settings } from './state.js';
-import { t } from './i18n.js';
+import { wordHit } from '../core/utils.js';
+import { settings } from '../core/state.js';
+import { t } from '../locales/i18n.js';
 
 export const AMB = {
     ctx: null,

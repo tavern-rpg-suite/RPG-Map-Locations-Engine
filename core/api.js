@@ -1,9 +1,9 @@
-import { extension_settings, getContext } from '../../../extensions.js';
-import { characters } from '../../../../script.js';
-import { groups, selected_group } from '../../../group-chats.js';
+import { extension_settings, getContext } from '../../../../extensions.js';
+import { characters } from '../../../../../script.js';
+import { groups, selected_group } from '../../../../group-chats.js';
 import { isLocalEndpoint, normalizeBase } from './utils.js';
 import { isGroupChat, settings } from './state.js';
-import { t } from './i18n.js';
+import { t } from '../locales/i18n.js';
 
 export function wantsStrictJson(url) {
     if (settings.strictJson === false) return false;      // switched off by hand

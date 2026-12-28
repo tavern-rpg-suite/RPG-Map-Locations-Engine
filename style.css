@@ -1872,3 +1872,212 @@ button.rpg-tod-chip:focus-visible { outline: 2px solid rgba(139,92,246,.5); outl
 #rpg-visit .rpg-visit-btn { font: 600 .78rem/1.2 "Segoe UI", system-ui, sans-serif; padding: 5px 12px; border-radius: 8px; cursor: pointer; border: 1px solid rgba(110, 85, 50, .4); background: rgba(255, 250, 238, .7); color: #3a2c18; }
 #rpg-visit .rpg-visit-btn.main { background: #3a566f; border-color: #3a566f; color: #fdf6ea; }
 #rpg-visit .rpg-visit-btn:focus-visible { outline: 2px solid rgba(139, 92, 246, .6); outline-offset: 1px; }
+
+/* memory of past days, under the newest chronicle line */
+#rpg-where-view .rpg-where-memo { display: flex; gap: 6px; align-items: flex-start; font-size: .76rem; color: #6a5f4a; line-height: 1.4; padding: 0 2px; }
+#rpg-where-view .rpg-where-memo span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+#rpg-where-view .rpg-where-memo button { flex: none; width: 24px; height: 24px; padding: 0; border: 1px solid rgba(106, 95, 74, .35); border-radius: 6px; background: transparent; color: inherit; cursor: pointer; }
+
+/* ============================================================
+   (1.10.21) SETTINGS CONTROLS POLISH — rounded dropdowns,
+   rounded-square checkboxes, range slider thumb & thin scrollbars
+   (leaves #rpg-map-modal parchment styling untouched)
+   ============================================================ */
+.rpgm-pick {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    vertical-align: middle;
+}
+.rpgm-pick.full {
+    display: flex;
+    width: 100%;
+    margin: 3px 0 6px;
+}
+.rpgm-pick-native {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+.rpgm-pick-btn {
+    --rpgm-pick-base: #1c1f28;
+    width: 100%;
+    min-height: 30px;
+    padding: 5px 28px 5px 10px;
+    border-radius: 9px;
+    border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+    background: linear-gradient(var(--SmartThemeBlurTintColor, rgba(28, 31, 40, .82)), var(--SmartThemeBlurTintColor, rgba(28, 31, 40, .82))), var(--rpgm-pick-base);
+    color: var(--SmartThemeBodyColor, #e8e8ea);
+    font: 500 0.88em/1.25 inherit;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+    box-shadow: none;
+    transition: border-color .14s ease, box-shadow .14s ease;
+}
+.rpgm-pick-btn:hover {
+    border-color: color-mix(in srgb, var(--SmartThemeQuoteColor, #6ea8ff) 65%, transparent);
+}
+.rpgm-pick-btn:focus-visible,
+.rpgm-pick-btn.open {
+    outline: none;
+    border-color: var(--SmartThemeQuoteColor, #6ea8ff);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--SmartThemeQuoteColor, #6ea8ff) 28%, transparent);
+}
+.rpgm-pick-btn:disabled,
+.rpgm-pick.is-disabled .rpgm-pick-btn {
+    opacity: .55;
+    cursor: not-allowed;
+}
+.rpgm-pick-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1 1 auto;
+}
+.rpgm-pick-chev {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.72em;
+    opacity: 0.78;
+    pointer-events: none;
+    transition: transform .16s ease;
+}
+.rpgm-pick-btn.open .rpgm-pick-chev {
+    transform: translateY(-50%) rotate(180deg);
+}
+.rpgm-pick-pop {
+    --rpgm-pick-base: #1c1f28;
+    position: fixed;
+    z-index: 20050;
+    max-height: min(300px, 50vh);
+    overflow-y: auto;
+    padding: 5px;
+    border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--SmartThemeBodyColor, #e8e8ea) 20%, transparent);
+    background: linear-gradient(var(--SmartThemeBlurTintColor, rgba(28, 31, 40, .86)), var(--SmartThemeBlurTintColor, rgba(28, 31, 40, .86))), var(--rpgm-pick-base);
+    color: var(--SmartThemeBodyColor, #e8e8ea);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .42);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    animation: rpgm-pick-in .14s cubic-bezier(.22, 1, .36, 1);
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--SmartThemeQuoteColor, #6ea8ff) 45%, transparent) transparent;
+}
+.rpgm-pick-pop::-webkit-scrollbar { width: 6px; }
+.rpgm-pick-pop::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--SmartThemeQuoteColor, #6ea8ff) 45%, transparent);
+}
+@keyframes rpgm-pick-in {
+    from { opacity: 0; transform: translateY(-4px) scale(.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.rpgm-pick-group {
+    padding: 6px 9px 3px;
+    font-size: 0.72em;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.62;
+}
+.rpgm-pick-opt {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 7px 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font: 500 0.88em/1.3 inherit;
+    cursor: pointer;
+    transition: background-color .1s ease;
+}
+.rpgm-pick-opt.in-group { padding-left: 16px; }
+.rpgm-pick-opt:hover,
+.rpgm-pick-opt:focus-visible {
+    outline: none;
+    background: color-mix(in srgb, var(--SmartThemeQuoteColor, #6ea8ff) 20%, transparent);
+}
+.rpgm-pick-opt.active {
+    background: color-mix(in srgb, var(--SmartThemeQuoteColor, #6ea8ff) 26%, transparent);
+    font-weight: 700;
+}
+.rpgm-pick-opt:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ---- rounded-square checkboxes in settings drawer ---- */
+.rpg-map-settings input[type="checkbox"] {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 16px !important;
+    min-height: 16px !important;
+    margin: 0 7px 0 0 !important;
+    padding: 0 !important;
+    border-radius: 5px !important;
+    border: 1.5px solid color-mix(in srgb, var(--SmartThemeBodyColor, #e6e6e6) 40%, transparent) !important;
+    background: color-mix(in srgb, var(--SmartThemeBodyColor, #e6e6e6) 8%, transparent) !important;
+    background-image: none !important;
+    display: inline-grid !important;
+    place-content: center !important;
+    vertical-align: middle;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow: none !important;
+    transition: background-color .14s ease, border-color .14s ease;
+}
+.rpg-map-settings input[type="checkbox"]::before { content: none !important; display: none !important; }
+.rpg-map-settings input[type="checkbox"]::after {
+    content: "";
+    width: 8px;
+    height: 4.5px;
+    border-left: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    transform: translateY(-1px) rotate(-45deg) scale(0);
+    transition: transform .13s cubic-bezier(.3, 1.4, .5, 1);
+}
+.rpg-map-settings input[type="checkbox"]:checked {
+    background: var(--SmartThemeQuoteColor, #4b8bf5) !important;
+    border-color: var(--SmartThemeQuoteColor, #4b8bf5) !important;
+}
+.rpg-map-settings input[type="checkbox"]:checked::after {
+    transform: translateY(-1px) rotate(-45deg) scale(1);
+}
+.rpg-map-settings input[type="checkbox"]:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--SmartThemeQuoteColor, #6ea8ff) 65%, transparent);
+    outline-offset: 2px;
+}
+
+/* ---- thin scrollbars inside settings textareas ---- */
+.rpg-map-settings textarea.text_pole {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--SmartThemeQuoteColor, #6ea8ff) 45%, transparent) transparent;
+}
+.rpg-map-settings textarea.text_pole::-webkit-scrollbar { width: 6px; height: 6px; }
+.rpg-map-settings textarea.text_pole::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--SmartThemeQuoteColor, #6ea8ff) 45%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rpgm-pick-pop,
+    .rpgm-pick-chev,
+    .rpgm-pick-opt,
+    .rpg-map-settings input[type="checkbox"],
+    .rpg-map-settings input[type="checkbox"]::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

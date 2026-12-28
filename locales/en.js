@@ -346,6 +346,7 @@ export const en = {
     voices_from: "Voices from «{room}»",
     oh_after: "What I overhear or read changes \"Who is where\"",
     oh_chron: "Off-screen chronicle when the part of the day changes",
+    oh_guestsleave: 'A guest goes home when the time of day changes', oh_memoir: 'Memory of past days: every few days old chronicle lines are condensed (1 request)', memo_edit: 'Edit the memory of past days', memo_del: 'Delete the memory of past days', inj_memo_head: 'What {name} remembers of past days:',
     oh_digest: "Morning summary of the night", oh_bonds: "Bonds between them: the chronicle remembers quarrels and making up", oh_visits: "Guests: now and then someone comes to you (at most once a story day)", oh_todiary: "Write the chronicle into the Diary's events", visit_title: "A knock at the door — {name}", visit_in: "Let them in", visit_later: "Not now", visit_turned: "{name} came by, but {user} was busy.", bonds_title: "Bonds between them", bonds_none: "No bonds yet — the chronicle writes them, or add one.", bond_add: "Add a bond", bond_state_ph: "How they stand (a few words)", bond_today: "today", bond_days: "{n} d ago", bond_cool: "cooled — no longer told to the model", bond_edit: "Edit", bond_del: "Delete",
     digest_title: "While you were away",
     oh_faces: "Portraits on the map",

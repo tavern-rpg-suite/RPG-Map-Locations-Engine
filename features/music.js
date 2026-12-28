@@ -1,9 +1,9 @@
-import { getContext } from '../../../extensions.js';
-import { MUS_DEFAULT_PROMPT } from './prompts.js';
-import { escapeHtml, wordHit } from './utils.js';
-import { mapState, ownsChat, saveMapState, saveSettings, settings } from './state.js';
-import { t } from './i18n.js';
-import { apiKey, callAI, callAIShaped } from './api.js';
+import { getContext } from '../../../../extensions.js';
+import { MUS_DEFAULT_PROMPT } from '../core/prompts.js';
+import { escapeHtml, wordHit } from '../core/utils.js';
+import { mapState, ownsChat, saveMapState, saveSettings, settings } from '../core/state.js';
+import { t } from '../locales/i18n.js';
+import { apiKey, callAI, callAIShaped } from '../core/api.js';
 import { AMB, AMB_PROFILES, ambEnsureCtx, ambPlayFor, ambSetVolumes, ambStop, ambUpdateBadge } from './ambience.js';
 
 export const MUS = {

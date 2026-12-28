@@ -1,4 +1,4 @@
-import { getContext } from '../../../extensions.js';
+import { getContext } from '../../../../extensions.js';
 
 export function escapeHtml(x) {
     return String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

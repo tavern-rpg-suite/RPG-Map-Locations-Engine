@@ -1,6 +1,6 @@
-import { en } from './locales/en.js';
-import { ru } from './locales/ru.js';
-import { settings } from './state.js';
+import { en } from './en.js';
+import { ru } from './ru.js';
+import { settings } from '../core/state.js';
 
 export const LOCALES = { en, ru };
 export const LANGUAGES = [

@@ -1,10 +1,11 @@
-import { getContext } from '../../../extensions.js';
-import { extension_prompt_roles, setExtensionPrompt } from '../../../../script.js';
-import { AFTER_PROMPT_DEFAULT, CHRONICLE_NO_VISITS, CHRONICLE_PROMPT_DEFAULT, CHRONICLE_VISITS, ROUTINE_PROMPT_DEFAULT } from './prompts.js';
-import { escapeHtml, isJunkText, syncStems } from './utils.js';
-import { BOND_FRESH_DAYS, DAY_PARTS, WHEREABOUTS_KEY, activeMapId, allRooms, bondAge, bondOf, bondsAll, bondsText, chronicleOf, getActiveBlocks, isFree, mapNameOf, mapState, multiMap, nameKey, ohSettings, overhearMode, ownsChat, partOfDay, personBase, playerRef, refMap, roomByName, roomsText, routineCovers, routineMapFor, routineOf, routineState, samePerson, sameRoom, saveMapState, saveSettings, sceneClock, sceneNow, setWhere, settings, slotFor, storyDay, weekendOf, whereCast, whereLabel, whereOf, whereState, whoIsIn } from './state.js';
-import { t } from './i18n.js';
-import { apiProblem, callAIShaped, describeAiError } from './api.js';
+import { getContext } from '../../../../extensions.js';
+import { extension_prompt_roles, setExtensionPrompt } from '../../../../../script.js';
+import { AFTER_PROMPT_DEFAULT, CHRONICLE_NO_VISITS, CHRONICLE_PROMPT_DEFAULT, CHRONICLE_VISITS, ROUTINE_PROMPT_DEFAULT } from '../core/prompts.js';
+import { escapeHtml, isJunkText, mesHash, syncStems } from '../core/utils.js';
+import { memoirOf, runMemoir, setMemoir, stashOld, updateMemoirInjection } from '../core/memoir.js';
+import { BOND_FRESH_DAYS, DAY_PARTS, WHEREABOUTS_KEY, activeMapId, allRooms, bondAge, bondOf, bondsAll, bondsText, chronicleOf, getActiveBlocks, isFree, mapNameOf, mapState, multiMap, nameKey, ohSettings, overhearMode, ownsChat, partOfDay, personBase, playerRef, refMap, roomByName, roomsText, routineCovers, routineMapFor, routineOf, routineState, samePerson, sameRoom, saveMapState, saveSettings, sceneClock, sceneNow, setWhere, settings, slotFor, storyDay, weekendOf, whereCast, whereLabel, whereOf, whereState, whoIsIn } from '../core/state.js';
+import { t } from '../locales/i18n.js';
+import { apiProblem, callAIShaped, describeAiError } from '../core/api.js';
 import { refreshTimeOfDayBg } from './images.js';
 import { closeOverheard, ohHeardText, ohPersonas, overhearName, showOverheard, updateOverheardInjection, whereAsk, whereHiddenList } from './overhear.js';
 
@@ -126,6 +127,7 @@ export function renderWhereView(quiet = false) {
             ${w.doing ? `<div class="rpg-where-doing">${w.by === 'life' ? '🚶 ' : ''}${escapeHtml(w.doing)}</div>` : ''}
             ${w.plan ? `<div class="rpg-where-plan">🧳 ${escapeHtml(w.plan.text)}${w.plan.to ? ` → ${escapeHtml(w.plan.to.kind === 'room' ? w.plan.to.room : w.plan.to.text)}` : ''}</div>` : ''}
             ${(() => { const last = chronicleOf(c.name).slice(-1)[0]; return last ? `<div class="rpg-where-chron" title="${escapeHtml(chronicleOf(c.name).map(x => (x.when ? x.when + ': ' : '') + x.text).join('\n'))}">📖 ${escapeHtml(last.text)}</div>` : ''; })()}
+            ${(() => { const m = memoirOf(c.name); return m ? `<div class="rpg-where-memo"><span>🕰 ${escapeHtml(m.text)}</span><button type="button" class="rpg-memo-edit" data-name="${escapeHtml(c.name)}" title="${escapeHtml(t('memo_edit'))}" aria-label="${escapeHtml(t('memo_edit'))}">✎</button><button type="button" class="rpg-memo-del" data-name="${escapeHtml(c.name)}" title="${escapeHtml(t('memo_del'))}" aria-label="${escapeHtml(t('memo_del'))}">✕</button></div>` : ''; })()}
             ${rtOpen ? routineEditorHtml(c.name, rooms) : (rtSum ? `<div class="rpg-where-rtsum">⏰ ${escapeHtml(rtSum)}</div>` : '')}</div>`;
     }).join('');
     const heard = whereState().overheard.slice().reverse().map(o =>
@@ -176,6 +178,15 @@ export function renderWhereView(quiet = false) {
             try { const r = JSON.parse(v); setWhere(name, Object.assign({ kind: 'room', room: r.room, loc: r.loc, block: r.block, by: 'you' }, r.map ? { map: r.map } : {})); } catch (e) { return; }
         }
         saveMapState(); renderWhereView(true); checkVoices();
+    });
+    view.on('click', '.rpg-memo-del', function () {
+        setMemoir(String($(this).data('name')), ''); saveMapState(); refreshWorld();
+    });
+    view.on('click', '.rpg-memo-edit', async function () {
+        const name = String($(this).data('name')), chat = getContext().chatId, ctx = getContext();
+        const text = await ctx.callGenericPopup(escapeHtml(t('memo_edit')), ctx.POPUP_TYPE.INPUT, memoirOf(name)?.text || '', { rows: 6 });
+        if (typeof text !== 'string' || !ownsChat(chat)) return;     // cancelled
+        setMemoir(name, text); saveMapState(); refreshWorld();
     });
     view.on('click', '.rpg-where-pin', function () {
         const name = String($(this).data('name'));
@@ -362,6 +373,21 @@ export function applySceneCast(list) {
 }
 
 
+/* A guest you let in goes home when the time of day turns. One the Scene Card still lists is in the
+   middle of a scene: they stay, and leave the way anyone does once the card stops listing them. */
+export function guestsHome(list) {
+    if (ohSettings().guestsLeave === false) return 0;
+    const names = (Array.isArray(list) ? list : []).map(c => String((c && typeof c === 'object' ? c.name : c) || '').trim()).filter(Boolean);
+    let moved = 0;
+    whereCast().forEach(c => {
+        const cur = whereOf(c.name);
+        if (cur.kind !== 'you' || cur.by !== 'visit') return;
+        if (names.some(n => samePerson(n, c.name) || c.aliases.some(a => samePerson(a, n)))) { setWhere(c.name, Object.assign({}, cur, { by: 'scene' })); return; }
+        setWhere(c.name, Object.assign({ kind: 'unknown', by: 'map' }, cur.back || {})); moved++;
+    });
+    return moved;
+}
+
 export function onSceneForWhere(ev) {
     try {
         if (!settings.enabled || !mapState || !getContext().chatId) return;
@@ -374,7 +400,10 @@ export function onSceneForWhere(ev) {
         if (oh.sceneCast !== false && !cutaway) moved += applySceneCast(data.characters);
         // the clock: from the card's own reading (real mode included)
         const now = sceneNow() || data;
-        const part = partOfDay(now.time || data.time);
+        const mid = Number(ev && ev.detail && ev.detail.messageId);
+        const stamp = sceneMsg ? mesHash(sceneMsg.mes) : '';
+        const retold = !!stamp && mid === mapState.clockMsg && stamp !== mapState.clockStamp;
+        const part = retold ? '' : partOfDay(now.time || data.time);
         const day = String(now.day ?? now.date ?? data.date ?? '');
         const weekend = weekendOf(now.date || data.date);
         if (weekend !== null) mapState.lastWeekend = weekend;
@@ -392,7 +421,14 @@ export function onSceneForWhere(ev) {
                turn of the clock; the summary is what it wrote since the last one. */
             newDay = dateMoved || (part === 'morning' && mapState.lastPart !== 'morning');
             mapState.lastPart = part; mapState.lastDay = day;
-            if (newDay) mapState.dayN = storyDay() + 1;    // (1.10.20) a story-day count, for bonds cooling and one guest a day
+            if (stamp) { mapState.clockMsg = mid; mapState.clockStamp = stamp; }
+            // a story-day count, for bonds cooling and one guest a day. A date that turned at night has
+            // already counted this day: the morning of the same date is not one more
+            if (newDay) {
+                if (dateMoved || !dateKey || mapState.nightCounted !== dateKey) mapState.dayN = storyDay() + 1;
+                if (dateMoved && part === 'night') mapState.nightCounted = dateKey;
+            }
+            if (!first) moved += guestsHome(data.characters);
             moved += applyRoutines(part);
             clockTurned = !first;                               // the first reading only sets the clock
         }
@@ -823,7 +859,7 @@ export function addChronicle(name, text, when, at) {
     if (list.some(x => x.at && x.at === entry.at && x.text === entry.text)) return;
     list.push(entry);
     // the list is copied into the chat with every save — kept short
-    if (list.length > 8) list.splice(0, list.length - 8);
+    if (list.length > 8) stashOld(key, list.splice(0, list.length - 8));
 }
 
 export function clockLabel() {
@@ -871,7 +907,9 @@ export function showVisit(name, why) {
             const user = getContext().name1 || 'the player';
             if (b0.dataset.v === 'in') {
                 const cur = whereOf(name);
-                setWhere(name, Object.assign({}, cur, { kind: 'you', by: 'visit' }));
+                const back = { kind: cur.kind, room: cur.room, loc: cur.loc, block: cur.block, map: cur.map, text: cur.text, by: cur.by };
+                Object.keys(back).forEach(k => back[k] === undefined && delete back[k]);
+                setWhere(name, Object.assign({}, cur, { kind: 'you', by: 'visit', back: cur.by === 'visit' ? cur.back : back }));
                 // the story model hears it once, with the next reply
                 setExtensionPrompt(VISIT_KEY, `\n[${name} has just come in to see ${user}: ${why || ''}]\n`.replace(': ]', ']'), 1, 0, false, extension_prompt_roles.SYSTEM);
                 mapState.visitPending = true;
@@ -982,6 +1020,7 @@ export async function runChronicle() {
             n++;
         });
         if (n) { saveMapState(); refreshWorld(); }
+        runMemoir().then(m => { if (m && ownsChat(myChat)) refreshWorld(); });
         return n;
     } catch (e) {
         console.warn('[RPG Map] chronicle', e);
@@ -992,6 +1031,7 @@ export async function runChronicle() {
 /* ---------- 4. a short "who is where" for the story model (off by default) ---------- */
 
 export function updateWhereaboutsInjection() {
+    updateMemoirInjection();
     try {
         const oh = ohSettings();
         if (!settings.enabled || !oh.injectWhere || !mapState) { setExtensionPrompt(WHEREABOUTS_KEY, '', 1, 0, false, extension_prompt_roles.SYSTEM); return; }

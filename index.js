@@ -1,22 +1,22 @@
 import { getContext } from '../../../extensions.js';
 import { eventSource, event_types, extension_prompt_roles, setExtensionPrompt } from '../../../../script.js';
 import './suite-core.js';   // the suite's shared core: one seal for the floating buttons, the request queue, one "when and where"
-import { escapeHtml, mesHash } from './utils.js';
-import { activeTrial, chronicleOf, defaultSettings, getActiveBlocks, hooks, loadMapState, loadSettings, mapState, ohSettings, pruneOldStates, samePerson, saveMapState, setMapChatId, settings, storyDay, trialGenre, trialOf, trialsOn, whereCast, whereOf } from './state.js';
-import { t } from './i18n.js';
-import { apiKey } from './api.js';
-import { AMB, AMB_PROFILES, ambPlayFor, ambStop, ambUpdateBadge } from './ambience.js';
-import { MUS, ambRefreshPicker, musRefreshControls, musStart, musStop, musUpdateBadge } from './music.js';
-import { refToDataUrl, refreshStyleUI, roomImageRef } from './images.js';
-import { SCENE, applyRoomBackground, clearOverlayBg } from './backdrop.js';
-import { closeOverheard, setWhereSince, whereTick } from './overhear.js';
-import { VISIT_KEY, applyAftermath, hideDigest, hideVisit, hideVoices, refreshWorld, renderWhereView } from './world.js';
-import { chooseDescStyle, generateMapFromLore } from './map-gen.js';
-import { clearEncounterTimers, decorateAllChoices, decorateChoices, holdSendForEncounter, parseChoices, soloMsgSet, suggestChoicesAuto, trialChoicesNow, trialMsgSet, updateContextInjection, updateSoloBar } from './travel.js';
-import { closeTrialEnd, decorateTrialNotes, pickTrialRooms, resumeTrialForChat, trialHold, trialParty, trialTick, updateTrialInjection } from './trials.js';
-import { hideSceneSync, sceneAway } from './scene-sync.js';
-import { addBlockManual, addLocationManual, addSublocationManual, deleteElementManual, importMap, inlineRename, installMapPicks, mapPane, renameElementManual, renderMapTree, renderMapUI, selectSublocation } from './map-ui.js';
-import { mountSettings } from './settings-ui.js';
+import { escapeHtml, mesHash } from './core/utils.js';
+import { activeTrial, chronicleOf, defaultSettings, getActiveBlocks, hooks, loadMapState, loadSettings, mapState, ohSettings, pruneOldStates, samePerson, saveMapState, setMapChatId, settings, storyDay, trialGenre, trialOf, trialsOn, whereCast, whereOf } from './core/state.js';
+import { t } from './locales/i18n.js';
+import { apiKey } from './core/api.js';
+import { AMB, AMB_PROFILES, ambPlayFor, ambStop, ambUpdateBadge } from './features/ambience.js';
+import { MUS, ambRefreshPicker, musRefreshControls, musStart, musStop, musUpdateBadge } from './features/music.js';
+import { refToDataUrl, refreshStyleUI, roomImageRef } from './features/images.js';
+import { SCENE, applyRoomBackground, clearOverlayBg } from './features/backdrop.js';
+import { closeOverheard, setWhereSince, whereTick } from './features/overhear.js';
+import { VISIT_KEY, applyAftermath, hideDigest, hideVisit, hideVoices, refreshWorld, renderWhereView } from './features/world.js';
+import { chooseDescStyle, generateMapFromLore } from './features/map-gen.js';
+import { clearEncounterTimers, decorateAllChoices, decorateChoices, holdSendForEncounter, parseChoices, soloMsgSet, suggestChoicesAuto, trialChoicesNow, trialMsgSet, updateContextInjection, updateSoloBar } from './features/travel.js';
+import { closeTrialEnd, decorateTrialNotes, pickTrialRooms, resumeTrialForChat, trialHold, trialParty, trialTick, updateTrialInjection } from './features/trials.js';
+import { hideSceneSync, sceneAway } from './features/scene-sync.js';
+import { addBlockManual, addLocationManual, addSublocationManual, deleteElementManual, importMap, inlineRename, installMapPicks, mapPane, renameElementManual, renderMapTree, renderMapUI, selectSublocation } from './ui/map-ui.js';
+import { mountSettings } from './ui/settings-ui.js';
 
 hooks.t = t;
 hooks.hasApiKey = apiKey;

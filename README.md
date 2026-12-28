@@ -1,265 +1,235 @@
 # 🗺️ RPG Map & Locations Engine
 
-<p>
-<img width="1774" height="887" alt="81201567-69de-461e-b890-770c98ac02a28" src="https://github.com/user-attachments/assets/ebc0432e-2f9a-4984-a826-0f103f460d77" />
+<p align="center">
+  <img src="screenshots/main.jpg" alt="RPG Map & Locations Engine banner" width="100%" />
 </p>
 
-An extension for SillyTavern that adds interactive, AI-generated maps (**regions ➡️ locations ➡️ rooms**) to your roleplay. Travel together with companions or explore solo, unlock doors using items from your inventory, generate room illustrations, and trigger custom room encounters.
+<p align="center">
+  <b>🇬🇧 English</b> &nbsp;·&nbsp; <a href="README_RU.md">🇷🇺 Русский</a>
+</p>
 
-**Version 1.10.20**
+An extension for SillyTavern that brings interactive, AI-generated maps (**regions → locations → rooms**) into your roleplay. Travel with companions or explore solo, unlock doors with inventory items, generate room illustrations across times of day and seasons, track where every character is, listen at doors or read informant letters, launch room trials, and score scenes with browser-synthesized ambience and music.
+
+**Version 1.10.21**
 
 ---
+
 ## ✨ Features
 
-<img width="855" height="610" alt="Screenshot_25" src="https://github.com/user-attachments/assets/f33764ec-f726-4b05-abff-cacb3322fd66" />
-
-* 🗺️ **AI Map Builder** — Automatically drafts maps based on your character cards, lorebooks, or recent chat history.
-* 🧭 **Multi-Map Support** — Manage multiple maps (such as different cities or worlds) within a single chat session.
-* 🚪 **Interactive Obstacles** — Open locked doors using keys or lockpicks found in your companion inventory.
-* 🧍 **Solo Exploration** — Explore areas independently while your companion stays behind, prompting the AI to act as a Game Master.
-* ⚡ **Reaction Mini-Game** — Experience hidden prompt challenges when entering certain rooms.
-* 🖼️ **Room Illustrations** — Generate empty-scene room snapshots using image generation APIs, complete with customizable weather, styles, and times of day.
-* 🌅 **Dynamic Backgrounds** — Automatically change your SillyTavern chat background to match the room you just entered.
-* 📷 **Custom Uploads** — Easily upload your own local images to use as room graphics instead of AI generations.
-* 🎼 **Procedural Sound & Music** — Generate lightweight room ambience and scene music directly in the browser. No audio files, downloads, or external audio services required.
-* 👥 **Who Is Where** — Keep track of where every character is: set it by hand, let the map move companions as you travel, ask a second model — or let characters live their own lives and go about their day.
-* 👂 **Overhearing** — Listen at the door of someone in the same building, or receive a dispatch letter about someone far away. You can correct a letter right on the paper.
-* ⚔️ **Room Trials** — Turn any room into a multi-step adventure with themed genres, a floating objective card, and wax-sealed reward dispatches.
-* 🌤️ **Times of Day, Seasons & Style Presets** — Adapt a room's art to the time of day and season, pick art presets per chat, and choose the literary voice of room descriptions.
-* ⭐ **Music Library** — Save favourite procedural themes, name them, and pin a signature track to any room.
-* 🌅 **Morning Digest & Bonds** — Catch up on overnight household events in a morning note and watch relationships between characters evolve over time.
-* 🌐 **Bilingual Interface & Translations** — Switch between English and Russian with a single click, or add your own locale file in minutes.
-* ✏️ **Visual Editor** — Add, remove, rename, or drag-and-drop rooms and regions to customize your map.
+* 🗺️ **AI Map Builder** — Automatically drafts regions, locations, and rooms from your character cards, lorebooks, or recent chat messages.
+* 🧭 **Multi-Map Tabs** — Keep several maps (cities, estates, realms) inside a single chat.
+* ✏️ **Visual Editor & Drag-and-Drop** — Add, rename, lock/unlock, reorder, move across regions, or delete any entry right on the map.
+* 🖼️ **Room Descriptions, Illustrations & Styles** — Generate or edit room descriptions with literary tone presets, paint room scenes via Image APIs or custom local files, and save custom art style presets.
+* 🌤️ **Times of Day & Seasons** — Build lighting (`Morning`, `Day`, `Evening`, `Night`) and seasonal (`Spring`, `Summer`, `Autumn`, `Winter`) variants for any room and let them follow your story clock.
+* 🌅 **Chat Background Sync & Scene Transitions** — Update the SillyTavern chat background when entering a room with smooth transitions (*Dissolve*, *Through the dark*, *Living camera*).
+* 🧍 **Solo Exploration & `[A]–[D]` Choices** — Step away while your companion waits behind; get clickable `[A]–[D]` action buttons in every reply.
+* 🚪 **Locked Doors & Inventory Keys** — Open locked rooms using keys or lockpicks from your companion inventory (`tavern_rpg_engine`).
+* 👥 **Who Is Where** — Track every character via manual pins, companion movement, second-model checks, or autonomous **Lives their own life** schedules and daily routines.
+* 👂 **Overhearing & Informant Letters** — Listen behind the door of someone in the same building (with optional muffled words) or read editable dispatch letters from afar.
+* 🌍 **Bonds, Chronicle & Morning Digest** — Watch off-screen happenings, evolving relationships across the cast, and optional morning notes.
+* ⚔️ **Room Trials (Dungeons)** — Turn any room into a multi-step encounter with themed genres, difficulty tiers, a floating objective card, and wax-sealed reward dispatches.
+* 🎼 **Procedural Sound & Music** — Lightweight room soundscapes and bar-by-bar scene music synthesized directly in your browser (no audio files or external services needed), plus a Music Library.
+* 💾 **Import & Export Maps** — Back up or share map tabs as compact JSON files or full portable archives with embedded room images (SVG data URLs are blocked on import for safety).
+* 🌐 **Bilingual Interface** — Switch between English and Russian with one click; easy to extend via `locales/`.
 
 ---
 
-## ⚠️ Important Tips & Warnings
-
-* 🧍 **Solo Exploration (Swipe Warning):** When using the **Go alone (Explore)** option, the extension sends a travel cue to the AI. Some models may not register this instruction on the first attempt. If the AI character fails to acknowledge your solo movement, simply **swipe to regenerate** the response.
-* 📍 **Bypassing Travel Messages:** If you are already at a specific location when starting (e.g., a foyer), click the small **📍 We're here** button next to the room's name. This updates the active background and AI context instantly without writing travel text to your chat log.
-* 🎼 **Sound is off by default.** Enable it in the extension settings or press **▶ Try it**. Browsers require a user interaction before audio can begin.
-
----
 ## 📦 Installation
 
-1. Copy the `RPG Map & Locations Engine` folder into your SillyTavern extensions directory:
+### Recommended: Tavern RPG Hub
+Install and update **RPG Map & Locations Engine** with one click through **Tavern RPG Hub**.
+
+### Manual Installation
+1. Copy the `RPG Map & Locations Engine` folder into:
    ```
    SillyTavern/data/<user>/extensions/
    ```
 2. Restart or reload SillyTavern.
-3. Enable the extension in **Extensions ➡️ RPG Map Engine (Maps)**.
+3. Open **Extensions → RPG Map Engine (Maps)** and enable **Enable Location Maps**.
 
 ---
 
-## ⚙️ Setup
+## ⚙️ Quick Start: APIs & Styles
 
-1. Check **Location Maps** to enable the extension.
-2. Select your preferred **Interface language** (English / Русский).
-3. Fill in your **API Settings** (URL, key, and model) using an OpenAI-compatible text endpoint (e.g., OpenRouter).
-4. Open a character chat; the 🗺️ icon will appear in the bottom-right corner.
+Open **Extensions → RPG Map Engine (Maps)** to connect your text and image endpoints. Both cloud endpoints (such as OpenRouter) and local OpenAI-compatible servers are supported.
 
-The initial map will build automatically from your lorebook context, or you can regenerate it manually using the **Editor ➡️ Regenerate with AI** button.
+![Setup: Text API, description styles, Image API, and custom art styles](screenshots/en/01-setup-api.png)
 
----
-## 🎯 Choices as buttons
+1. **Text API Settings** — Enable **Location Maps**, choose your **Interface language**, and enter the **URL**, **API Key** (optional for local servers), and **Model** used to build maps, write descriptions, generate choices, and check character locations.
+2. **Room descriptions** — Expand this section to pick a **Room description style** (literary tone remembered per character) or customize the room description prompt.
+3. **Image API** — Turn on **Enable AI room images** and choose your **Image API type** (OpenRouter chat image or OpenAI-images compatible endpoints), then fill in the **URL**, **Key**, and **Image model**.
+4. **Picture & Custom Art Styles** — Set the image **Size** and type your own **Style** prompt (or save reusable presets under **Style for this chat**, suggest one from the character card, pick a photo frame, and enable **Seasons**).
 
-While exploring alone, each reply gets [A]–[D] moves as buttons in the message; one press sends it. A second model reads the last few messages and suggests them (reliable with any main model), or the main model writes them itself — your choice in *Exploring alone*.
-
-<img width="663" height="294" alt="Screenshot_37" src="https://github.com/user-attachments/assets/8055a9be-f85f-4ff4-a475-8c224606e5a5" />
-
----
-## 🔑 Inventory Integration
-
-The map reads key items from the companion inventory extension (`tavern_rpg_engine`). 
-
-* Any item in your inventory containing keywords like *key, pick, ключ,* or *отмычка* will be recognized as a door-opening tool.
-* A standard key has a ~85% success rate, while a lockpick has a ~10% success rate (limited to 2 attempts per door). 
-* Successfully unlocking a door consumes the item.
+> 💡 Open any character chat and the 🗺️ map button appears in the bottom-right corner. On a new chat with **Build the map by itself** enabled, the first map is drafted automatically.
 
 ---
 
-## 🖼️ Room Images
+## 🗺️ Map Editor, Regions, Locations & Rooms
 
-You can generate custom illustrations for any room:
-1. Click **Generate image (AI)** on a room.
-2. The system summarizes the room's name and description into a prompt, applies your selected style, weather, and time of day, and sends it to your image API (OpenRouter and OpenAI-images endpoints are supported).
-3. The generated image is saved locally in your browser's IndexedDB to prevent save-file bloat.
-4. Alternatively, use the **Pick image from file** button to set a custom offline image.
+Click the 🗺️ button to open the parchment map notebook.
 
-### 🌤️ Times of Day, Seasons & Styles
+![Map Editor, multi-map tabs, regions, locations, and rooms](screenshots/en/02-map-editor-regions.png)
 
-* **Times of Day & Seasons:** Create lighting and seasonal variants from a room's existing illustration (such as morning, day, evening, night, and seasonal shifts) and optionally let them follow the story's clock and calendar.
-* **Art Style Presets:** Switch between curated art presets or save your own custom look for any chat or room.
-* **Room Description Styles:** Choose the literary tone used when generating or refreshing room descriptions.
+1. **Multi-map tabs** — Switch between maps inside the same chat or click **`+`** to create a new city, manor, or realm.
+2. **Hierarchy (Region → Location → Room)** — In Editor mode each row shows inline buttons to **rename (`✎`)**, **add a child (`+`)**, **lock/unlock** a room, or **delete (`🗑`)**. Drag and drop rows to reorder them or move rooms and locations into another region.
+3. **Editor toggle** — Switch between clean play view and full editing controls.
+4. **Add region / Regenerate with AI** — Add a blank region manually or let the AI draft a fresh layout from your character card, lorebook, and chat.
 
-<img alt="Room details, atmosphere controls, and trial setup" src="screenshots/room-atmosphere.png" />
+> 📍 **Already standing in a room?** Open the room card and click **`📍 We're here`** beside the title to update the background and AI context instantly without posting a travel message to chat.
 
 ---
 
-## 🎼 Sound & Music
+## 🖼️ Room Descriptions, Art Styles, Times of Day & Seasons
 
-The map can also bring locations and scenes to life with **procedural sound and music** — a small extra layer of atmosphere, fully generated in your browser.
+Select any unlocked room to manage its story description, illustration, and lighting or seasonal variants.
 
-**🌧️ Room Soundscapes**  
+![Room photo, description generator, times of day strip, and seasons strip](screenshots/en/03-room-desc-images-seasons.png)
 
-Rooms can automatically receive ambient sound based on their **name and description** — rain, fire, water, wind, crowds, forests, machinery, bells, clocks, period streets, modern traffic, and more. You can override the result or simply describe your own ambience, for example: `a clock, rain outside, a fire`.
+1. **Room illustration** — Displays the active picture pinned to the room card (saved in your browser's `IndexedDB` so chat saves stay compact; you can also pick a local image file with **Pick image from file** or remove it at any time).
+2. **Description tools** — Enter an optional creative note, click **Regenerate description (AI)** to write or refresh it in your chosen literary tone, or click **Edit manually**.
+3. **Times of Day strip** — Shows `Morning`, `Day ★` (base image marker), `Evening`, and `Night` thumbnails. Click a thumbnail to preview/pin it (click again to return to automatic story clock sync), use **`Make the missing`** to generate absent variants, or open **`⋯`** on any tile to redraw, upload your own file, or delete just that variant.
+4. **Seasons strip** — When **Seasons** is enabled in settings, create `Spring`, `Summer`, `Autumn`, and `Winter` variations (including full time-of-day × season cycles when set to **Full cycle**).
 
-**🎹 Scene Music**  
-
-Music is generated **bar by bar** rather than played from predefined loops. Mood, harmony, instruments, rhythm, tempo and meter are adapted to the scene, so the same location can sound completely different depending on what is happening.
-
-**🤖 AI Composition**  
-
-Press **🎼 Compose** and the AI can create musical parameters based on the current room and scene. The composition prompt is fully editable in settings, so you can change how the music is generated.
-
-**⚡ Lightweight & Local**  
-Everything is synthesized directly in the browser. **No audio files, downloads, streaming, licenses, or external audio services.** Manual choices always take priority over automatic generation.
-
-**⭐ Music Library**  
-Save any procedural piece you love, give it your own title, and pin it directly to a room so stepping back inside brings back its signature theme.
+With **RPG Scene Card**, the room picture switches automatically as the in-story time of day and season advance.
 
 ---
 
-## 🗺️ Using the Map
+## 🧍 Solo Exploration & Locked Doors
 
-### 🎬 Scene Changes
+When you leave your companion behind, the map shifts the AI into Game Master mode and attaches clickable choices to each reply.
 
-When you enter another room, its picture loads first, then transitions together with the room's sound and music.
+![Solo exploration settings, clickable A-D choices, and solo status bar](screenshots/en/04-explore-solo.png)
 
-Go to **Settings → 🎬 Scene change** to choose a transition:
-- **Dissolve** — smooth fade (default).
-- **Through the dark** — a darker transition.
-- **Living camera** — slow zoom on the room image.
+1. **Exploring alone settings** — Choose how **`[A]–[D]` choices** are generated (**Second model (reliable)** is recommended; you can also let the main model write them or turn choices off), set the **Rule depth**, optional dedicated model, **Messages read**, and number of choices (**2–6**).
+2. **Action buttons in chat** — Every reply while exploring alone gets a pinned paper card with `[A]–[D]` buttons. Click one to send that move immediately, or press the refresh icon to reroll the suggestions.
+3. **Solo bar** — Shows where you are exploring alone and provides a one-click **Return to group** button to rejoin your companion.
 
-You can also enable a brief room-name title card when entering.
-
-### 📍 Follow the Story
-
-If you use [**RPG Scene Card**](https://github.com/tavern-rpg-suite/RPG-Scene-Card), the map can follow the location in your story automatically.
-
-When the story moves to another room, a small note appears with **Go there**. Enable *Move automatically* to let the map follow without clicking. While exploring alone, the map stays where you are.
-
-### 👥 Who Is Where
-
-A truly living world. Not a tracker that describes the world — a house where things happen without you: people keep their routines, meet, quarrel, make plans and leave, and you find out at a door, from a letter, or from the note waiting for you in the morning.
-
-<img width="854" height="594" alt="image" src="https://github.com/user-attachments/assets/29c15595-e00e-417a-9bcf-818763211708" />
-
-Open the map and click **👥** in the header to see where everyone is.
-
-- **Set locations manually** — choose a room, *with you*, *unknown*, or enter another place. Manually assigned locations stay pinned until you unpin them.
-- **Move with companions** — travelling together keeps them with you; travelling alone leaves them behind.
-- **Where is everyone?** — asks the model to update character locations based on recent messages.
-- **🚶 Lives their own life** — let a character work, run errands, visit others, or spend time elsewhere even when they are not mentioned in the chat.
-- **⏰ Daily routine** — set where a character spends the morning, day, evening and night, or let the model create a routine for them.
-
-With [**RPG Scene Card**](https://github.com/tavern-rpg-suite/RPG-Scene-Card), routines can follow the in-story clock automatically.
-
-### 🌍 Let the World Keep Moving
-
-Enable the extra options if you want a more active world:
-
-- **Off-screen chronicle** — keeps a short record of what characters do between scenes.
-- **Consequences** — tracks changes and plans that happen after overheard conversations or letters.
-- **Portraits on the map** — shows who is in each room.
-- **Voices from a room nearby** — alerts you when multiple characters gather in another room and lets you listen in.
-- **Morning digest** — greets you with a quiet note covering notable off-screen happenings since your last check-in.
-- **Bonds between characters** — follows shifting relationships across the cast so characters carry shared history from scene to scene.
-- **Who is where summary in the main prompt** — helps your story model keep track of character locations.
-
-Characters marked **with you** or assigned a pinned location won't be moved by background updates.
-
-<img alt="Who Is Where with routines and bonds" src="screenshots/who-bonds.png" />
+> ⚠️ **Model didn't notice you moved alone?** Simply **swipe to regenerate** that reply.
+>
+> 🔑 **Locked doors & Inventory:** When connected to **Tavern RPG Engine** (`tavern_rpg_engine`), items whose names contain keywords like *key*, *pick*, *ключ*, or *отмычка* unlock sealed rooms (keys succeed ~85% of the time; lockpicks ~10%, up to 2 attempts per door; successful use consumes the item).
 
 ---
 
-## 👂 Overhearing & Letters
+## 👥 Who Is Where
 
-<img width="817" height="593" alt="image" src="https://github.com/user-attachments/assets/97facd96-3865-4936-a030-744ebb918632" />
+**Who Is Where** keeps your cast alive even when they are not standing next to you. Open the map and click **`👥`** in the top header.
 
+![Who Is Where panel with character switches, locations, and bonds](screenshots/en/05-who-is-where.png)
 
-Discover what characters do and say when you're not around.
+1. **`👥` Header button** — Opens the **Who is where** ledger on the right page of the map notebook (click again to return to the selected room).
+2. **Character switches** — Five compact toggles beside each name:
+   * **Thumbtack (`pin`)** — Locks a location you chose manually so background updates never overwrite it.
+   * **Lock (`hold`)** — Keeps a character inside their current room/place even while away.
+   * **`🚶` Lives their own life** — Lets the character move around, run errands, visit others, and keep schedules independently between scenes.
+   * **`⏰` Daily routine** — Opens a morning / day / evening / night schedule editor (can also follow the clock from **RPG Scene Card**).
+   * **`📜` Include in story prompt** — Controls whether this character's overheard scenes and letters are injected as secret knowledge for the main model.
+3. **Location & quick actions** — Pick **`with you`**, any room on the map, **`unknown`**, or type a custom off-map place. The round button on the right shows:
+   * **`👂`** when the character is in another room of the **same building/region** (listen at the door),
+   * **`✉`** when the character is in another building or **far away** (read an informant letter),
+   * **`·`** when they are right beside you or unknown.
+4. **Bonds between them** — Tracks evolving relationships across the cast (edit or delete any bond directly). Below bonds sit **`Where is everyone?`** (asks the model to update locations from recent messages) and your **Overheard** history list.
 
-### 🚪 Listen at a Door
-
-Open **👥 Who Is Where** and find a character in the same building. Click **👂** beside their name, or use the button on the room card.
-
-You'll get a scene with everyone in that room: a conversation if several people are there, or a moment alone if only one person is present.
-
-Lines appear one by one, with an optional blur for words you don't quite catch. Click **Keep listening** to continue.
-
-### ✉️ Read About Someone Far Away
-
-Characters in another building or somewhere off the map can have a **✉** button.
-
-Click it to receive a letter showing what they are doing or thinking about in their own lives. Use **✎ Edit** to correct the title, text or signature, then **Save** to keep your changes. **Cancel** or **Esc** discards them.
-
-### 🧠 Make It Feel Like a Living World
-
-By default, scenes and letters focus on the characters' own lives — their work, relationships, plans and worries — rather than making everything about the player.
-
-The model receives relevant character information, their location, recent activity, previous overheard scenes and letters, and the latest story messages. It is instructed not to resolve the main plot, kill characters or reveal major secrets outright.
-
-Long character cards are condensed automatically when needed. The summaries are saved per character, so unchanged cards don't need to be processed again.
-
-### 📜 Keep What You Discover
-
-The last **10 overheard scenes and letters per chat** are saved under **Overheard**.
-
-- **Forget** — keep an entry in the list, but exclude it from future prompts.
-- **✕** — delete an entry.
-- **Delete forgotten** — remove all entries you've marked to forget.
-
-You can also enable **Add what I overheard at doors to the main prompt** and **Add letters to the main prompt**. This lets your main story model use what you've discovered as secret knowledge.
-
-Characters won't know they were overheard, and words you didn't catch won't be included. Use **📜** beside a character to exclude their scenes and letters from the prompt.
-
-### ⚙️ Useful Settings
-
-Under **Who is where · overhearing**, you can configure:
-
-- How often character locations update automatically.
-- Which model handles location updates and overheard scenes.
-- Whether to send the date, time and weather from [**RPG Scene Card**](https://github.com/tavern-rpg-suite/RPG-Scene-Card).
-- How much dialogue is blurred and how long overheard scenes are.
-- Whether scenes, letters, off-screen activity and character locations are included in the main prompt.
-
-Most options are off by default, so you can start simple and enable only the features you want.
+> ➕ **Adding & hiding characters:** Type any name in **Add a character…** and click **`+`** to track NPCs who don't have their own card. Clicking **`✕`** deletes custom names or hides card/diary characters (hidden names stay recoverable under the collapsed hidden list).
 
 ---
-## ⚔️ Room Trials
 
-Turn key rooms into staged, story-driven encounters directly on the map:
+## 👂 Overhearing & Informant Letters
 
-* **Themed Genres & Difficulty:** Configure a room as a dangerous delve, detective investigation, slice-of-life predicament, party raid, sparring session, or an ascending Endless Tower — each with adjustable challenge tiers.
-* **Live Objective Card:** Once triggered, a floating paper card tracks the current step, story hints, enemy & companion status, and lets you advance, step back, pause/retreat, or end the trial at any time.
-* **Wax-Sealed Reward Dispatch:** Finishing a trial opens a keepsake dispatch where you choose which earned items, keys, gold, experience, or secrets to claim into your inventory, vitals, or companion diary.
+Find out what characters say and do off-screen — either through a crack in the door or via a sealed letter.
 
-<p>
-<img width="320" alt="Active Trial Card" src="screenshots/trials-card.png" />
-<img width="420" alt="Trial Reward Dispatch" src="screenshots/trials-dispatch.png" />
-</p>
+![Overhearing settings, door listening card, and wax-sealed dispatch letter](screenshots/en/06-overhear-letters.png)
 
----
-## 💾 Saving & Backups
+1. **Auto-check settings** — Under **Who is where · overhearing**, enable **Check who is where by itself** and choose **Every N replies** and **Messages read**. Optional toggles below enable **Portraits on the map**, **Off-screen chronicle**, **Morning summary of the night**, **Bonds between them**, **Guests**, and **Voices from a room nearby**.
+2. **Secret knowledge injection** — Turn on **Add what I overheard at doors to the main prompt** and/or **Add letters to the main prompt**, and configure **Depth** and **Last letters**. Your main story model treats these as knowledge the player quietly discovered — characters never know they were overheard, and blurred words stay excluded.
+3. **Door card (*middle*)** — Click **`👂`** beside someone in the same building (or on the room card) to crack the door open. Lines appear with optional muffled words; click **`Keep listening`** to continue or **`Not for the story`** to keep the memory out of prompts.
+4. **Dispatch letter (*right*)** — Click **`✉`** for someone far away to receive a wax-sealed report. Click **`Edit`** to fix the title, text, or signature right on the paper, **`Another report`** to request a fresh update, or **`Not for the story`** to exclude it.
 
-Your map state is saved directly inside your chat file. You can export your data in two formats:
-
-* **Export tabs (JSON):** Saves only the layout structure and web image links. This results in a very small file size, ideal for local backups.
-* **Export tabs + images (Full):** Embeds all local room images directly into the file. This creates a larger file, but makes your maps completely portable to other devices.
+The last **10** overheard scenes and letters per chat are saved under **Overheard** in **Who is where**, where you can reopen, forget, delete individual entries, or purge forgotten ones.
 
 ---
-## 🤝 Suite Integration & Local Models
 
-* **Standalone or Connected:** Works completely on its own, and connects cleanly with companion extensions in the **Tavern RPG Suite** (such as *RPG Scene Card* for room/clock sync, *Tavern RPG Engine* for keys & loot, *RPG Vitals* for party combat & rewards, *RPG Diary* for NPCs & discoveries, and *RPG Living Scene* for shared character presence).
-* **Flexible Endpoints & Local Backends:** Supports both cloud endpoints and local OpenAI-compatible servers (no API key needed for local endpoints), and can fall back to shared credentials configured elsewhere in the suite.
+## ⚔️ Room Trials (Dungeons)
+
+Turn any room into a structured, multi-step adventure with a floating objective card and wax-sealed reward dispatches.
+
+![Room Trials settings, floating objective card, and wax-sealed reward dispatch](screenshots/en/07-room-trials.png)
+
+1. **Trials settings** — Enable **Dungeons in rooms**, optionally add them automatically when building a new map, scan combat from **RPG Vitals**, and let trials read the **character card** and **lorebooks**.
+2. **Pick dungeons from the card** — Scans your card (and lorebook if enabled) and marks fitting rooms on the open map automatically. You can also click **`Make this room a dungeon`** on any individual room card to pick a **genre** (*danger zone*, *investigation*, *slice of life*, *raid*, *sparring*, *Endless Tower*) and **tier (1–5)**.
+3. **Floating objective card (*middle*)** — Once started, the draggable paper card tracks progress pips, the current step goal and hint, enemy and companion HP, and reply counter. It advances automatically as you play; buttons along the bottom let you mark **`Step done`**, step back, retreat/pause, or stop.
+4. **Wax-sealed reward dispatch (*right*)** — Clearing a trial opens a letter listing earned items, keys, secrets, gold, XP, or skill points. Toggle any reward you want to leave behind and press **`Take it`** to claim the rest into **Tavern RPG Engine**, **RPG Vitals**, **RPG Diary**, or map trophies.
 
 ---
-## 🌍 Adding a Translation
 
-UI strings are cleanly separated into standalone locale files (`locales/en.js` and `locales/ru.js`), registered in `i18n.js`. To add a new language, copy one of the locale files, translate the strings, and register it in `LANGUAGES` in `i18n.js`.
+## 🎼 Sound & Procedural Music
+
+A lightweight extra layer synthesized directly in your browser — no audio files, downloads, or external streaming services required. Sound is **off by default** (browsers require a click before audio starts).
+
+![Ambience & music settings and map header audio controls](screenshots/en/08-music-ambience.png)
+
+1. **Room ambience** — Check **Play room ambience** and adjust **Volume**. Rain, wind, fires, crowds, clocks, forests, and period streets are matched from each room's name and description.
+2. **Procedural music** — Check **Play music** and adjust **Music volume** for bar-by-bar music adapted to the scene's mood.
+3. **Ambience header controls** — Override the active room's soundscape from the dropdown, toggle it on the badge, or edit a custom ambience brief with **`✎`**.
+4. **Music header controls** — Pick a mood, click **`🎲`** to reroll the theme, **`✎`** to describe the scene vibe, **`🎼`** to ask the AI to compose parameters, or **`⭐`** to save your favourite theme to the **Music Library** and pin it to the room.
 
 ---
-## ✨ Screenshots
 
-<img width="1910" height="871" alt="Preview-RPG Map   Locations Engine" src="https://github.com/user-attachments/assets/d1c203c1-97b6-4caf-a08d-29c19cff4481" />
+## 🎬 Scene Changes, Import & Export
+
+Customize how rooms transition and back up or share your maps between chats and devices.
+
+![Scene change settings, Export tabs, Import tabs, and full rebuild](screenshots/en/09-import-export.png)
+
+1. **Transition style** (*Scene change*) — Pick **Dissolve** (smooth fade), **Through the dark**, or **Living camera** (slow zoom). Picture, room ambience, and music shift together in one beat.
+2. **Title card & living background** — Enable **Show the room name on entering** for a brief title card, and **Living background** for a breathing camera, time-of-day light, and drifting dust.
+3. **Export maps** — All map data lives inside your chat file. Choose **Export tabs (JSON)** for a tiny backup of structure and web links, or **Export tabs + images (full)** to embed local room images for moving to another device.
+4. **Import tabs (JSON)** — Restore a backup or load maps from another chat or player. Imported files are validated safely (only `png`, `jpg`, `webp`, `gif`, `avif`, `http(s)` links, and local `idb:` references are accepted; SVG data URLs and unsafe keys are rejected). Below sits **Fully regenerate the map with AI** if you want a fresh draft from scratch.
+
+* **Suite integration**: Works standalone and connects seamlessly with [**RPG Scene Card**](https://github.com/tavern-rpg-suite/RPG-Scene-Card) (automatic room/time/season sync), **Tavern RPG Engine** (keys & loot), **RPG Vitals** (combat HP, XP, party), **RPG Diary** (NPCs & discoveries), and **RPG Living Scene** (shared character presence).
+* **Adding a translation**: Copy `locales/en.js` or `locales/ru.js`, translate every string, and register it in `locales/i18n.js`.
+
+---
+
+## 📁 Project Structure (`v1.10.21`)
+
+```text
+RPG Map & Locations Engine/
+├── index.js                 # Extension entry point & event wiring
+├── suite-core.js            # Shared suite bridge helpers
+├── manifest.json            # Extension metadata (v1.10.21)
+├── style.css                # Parchment UI & themed settings styling
+├── core/
+│   ├── api.js               # OpenAI-compatible text API client & routing
+│   ├── memoir.js            # Past-days chronicle condensation
+│   ├── prompts.js           # Prompt templates
+│   ├── state.js             # Chat state, persistence, cast & room helpers
+│   └── utils.js             # Escaping, normalization & safe utilities
+├── features/
+│   ├── ambience.js          # Procedural room soundscapes
+│   ├── backdrop.js          # Chat background overlay & transitions
+│   ├── images.js            # Image API, IndexedDB cache, times & seasons
+│   ├── map-gen.js           # AI map builder & room description styles
+│   ├── music.js             # Procedural bar-by-bar music & Music Library
+│   ├── overhear.js          # Door overhearing, letters & prompt injection
+│   ├── scene-sync.js        # RPG Scene Card location synchronization
+│   ├── travel.js            # Solo exploration, choices & locked doors
+│   ├── trials.js            # Room trials, objective card & reward dispatches
+│   └── world.js             # Who Is Where, routines, bonds & morning digest
+├── ui/
+│   ├── map-ui.js            # Parchment map modal, editor, tabs & import/export
+│   ├── picks.js             # Theme-matched opaque custom dropdowns
+│   └── settings-ui.js       # Extension settings panel & live bindings
+└── locales/
+    ├── i18n.js              # Locale registry & t() helper
+    ├── en.js                # English strings (652 keys)
+    └── ru.js                # Russian strings (652 keys)
+```
+
+---
+
+## 🛠️ Troubleshooting
+
+* **Map icon is missing?** Open a character chat (the icon stays hidden on the SillyTavern home screen) and make sure **Enable Location Maps** is checked.
+* **No sound or music?** Enable it under **Ambience**, press **`▶ Try it`**, and click inside the page so the browser unlocks audio playback.
+* **AI ignores solo travel?** Swipe to regenerate the response, or click **`📍 We're here`** inside the destination room to sync context silently.
+* **Imported map won't show images?** Only safe raster images (`png`, `jpg`, `webp`, `gif`, `avif`), `http(s)` links, and local `idb:` references are accepted. SVG data URLs are blocked for security.

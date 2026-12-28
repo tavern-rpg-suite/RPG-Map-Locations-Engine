@@ -1,7 +1,7 @@
-import { getContext } from '../../../extensions.js';
-import { escapeHtml, syncStems } from './utils.js';
-import { getActiveBlocks, mapState, ownsChat, saveMapState, settings } from './state.js';
-import { t } from './i18n.js';
+import { getContext } from '../../../../extensions.js';
+import { escapeHtml, syncStems } from '../core/utils.js';
+import { getActiveBlocks, mapState, ownsChat, saveMapState, settings } from '../core/state.js';
+import { t } from '../locales/i18n.js';
 import { syncBgLife } from './backdrop.js';
 import { onSceneForWhere } from './world.js';
 import { setCurrentHere, updateContextInjection } from './travel.js';

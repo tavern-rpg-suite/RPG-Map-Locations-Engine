@@ -1,5 +1,5 @@
-import { escapeHtml, runSlash } from './utils.js';
-import { TOD_PARTS, defaultSettings, getActiveBlocks, settings } from './state.js';
+import { escapeHtml, runSlash } from '../core/utils.js';
+import { TOD_PARTS, defaultSettings, getActiveBlocks, settings } from '../core/state.js';
 import { AMB, ambPickProfile, ambPlayFor, ambSetVolumes, ambStop } from './ambience.js';
 import { MUS, musPickMood, musSeedFrom, musStart, musStop } from './music.js';
 import { idbGet, roomImageRef, roomPartNow } from './images.js';
